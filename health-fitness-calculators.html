@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="styles.css?v=20261211_v11">
+  <link rel="stylesheet" href="styles.css?v=20261211_v12">
   <style id="theme-critical-styles">
     /* Base Dark Mode Font Visibility & Contrast */
     body {
@@ -378,6 +378,9 @@
       <!-- Tool Selector Pills -->
       <div id="suite-tool-pills" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2"></div>
 
+      <!-- Recently Used Quick Switcher -->
+      <div id="suite-recent-bar" class="hidden flex flex-wrap items-center gap-1.5 pt-1"></div>
+
       <!-- Active Calculator Stage -->
       <div id="suite-calculator-stage" class="pt-4 border-t border-[#26334D] space-y-5">
         <div>
@@ -419,32 +422,32 @@
     <section class="pt-6 border-t border-[#26334D] space-y-4">
       <h2 class="text-lg sm:text-xl font-bold text-white">Explore Other PayEquator Calculator Hubs</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <a href="finance-calculators.html" class="p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-[#A3E635]/60 transition-all space-y-1">
+        <a href="finance-calculators.html" class="bento-hover-card bento-lime p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-[#A3E635]/60 space-y-1">
           <div class="text-xs font-bold text-[#A3E635] font-mono">13 CALCULATORS</div>
           <div class="text-sm font-bold text-white">Finance &amp; Investment Hub</div>
           <p class="text-[11px] text-slate-400">SIP, Lumpsum, SWP, Compound/Simple Interest, FD, RD, PPF, NPS, Retirement, Inflation, CAGR, Stock Avg.</p>
         </a>
-        <a href="loan-emi-calculators.html" class="p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-[#38BDF8]/60 transition-all space-y-1">
+        <a href="loan-emi-calculators.html" class="bento-hover-card bento-sky p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-[#38BDF8]/60 space-y-1">
           <div class="text-xs font-bold text-[#38BDF8] font-mono">6 CALCULATORS</div>
           <div class="text-sm font-bold text-white">Loan &amp; EMI Hub</div>
           <p class="text-[11px] text-slate-400">Home EMI, Car/Bike EMI, Personal EMI, Int'l Mortgage (PITI), Loan Prepayment, Loan Eligibility.</p>
         </a>
-        <a href="salary-tax-business-calculators.html" class="p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-emerald-400/60 transition-all space-y-1">
+        <a href="salary-tax-business-calculators.html" class="bento-hover-card bento-emerald p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-emerald-400/60 space-y-1">
           <div class="text-xs font-bold text-emerald-400 font-mono">12 CALCULATORS</div>
           <div class="text-sm font-bold text-white">Salary, Tax &amp; Business Hub</div>
           <p class="text-[11px] text-slate-400">CTC-to-In-Hand, Income Tax (Old/New), HRA, Gratuity, EPF, Hike, GST, VAT, Margin, Discount, Hourly, Currency.</p>
         </a>
-        <a href="health-fitness-calculators.html" class="p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-rose-400/60 transition-all space-y-1">
+        <a href="health-fitness-calculators.html" class="bento-hover-card bento-rose p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-rose-400/60 space-y-1">
           <div class="text-xs font-bold text-rose-400 font-mono">9 CALCULATORS</div>
           <div class="text-sm font-bold text-white">Health, Fitness &amp; Lifestyle</div>
           <p class="text-[11px] text-slate-400">BMI, TDEE Calorie, BMR, Macros, Ideal Body Weight, Body Fat %, Water Intake, Pregnancy Due Date, Ovulation.</p>
         </a>
-        <a href="daily-utility-calculators.html" class="p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-amber-400/60 transition-all space-y-1">
+        <a href="daily-utility-calculators.html" class="bento-hover-card bento-amber p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-amber-400/60 space-y-1">
           <div class="text-xs font-bold text-amber-400 font-mono">10 CALCULATORS</div>
           <div class="text-sm font-bold text-white">Date, Math &amp; Daily Utility</div>
           <p class="text-[11px] text-slate-400">Exact Age, Date Diff, Percentage, CGPA/GPA, Unit Converter, Fuel Cost, Electricity Bill, Timezone, Password, Tip.</p>
         </a>
-        <a href="index.html" class="p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-[#A3E635]/60 transition-all space-y-1">
+        <a href="index.html" class="bento-hover-card bento-lime p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-[#A3E635]/60 space-y-1">
           <div class="text-xs font-bold text-[#A3E635] font-mono">CORE + REMOTE SUITE</div>
           <div class="text-sm font-bold text-white">Global PPP Equalizer &amp; FX Tools</div>
           <p class="text-[11px] text-slate-400">PPP Salary Equalizer, Relocate vs Remote, FX Remittance Saver, and DTAA Tax Treaty Lookup.</p>
@@ -796,8 +799,8 @@
   </nav>
 
   <!-- Scripts with Cache Buster -->
-  <script src="data.js?v=20261211_v11"></script>
-  <script src="app.js?v=20261211_v11"></script>
-  <script src="all-calculators.js?v=20261211_v11"></script>
+  <script src="data.js?v=20261211_v12"></script>
+  <script src="app.js?v=20261211_v12"></script>
+  <script src="all-calculators.js?v=20261211_v12"></script>
 </body>
 </html>

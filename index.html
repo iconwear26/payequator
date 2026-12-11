@@ -111,7 +111,7 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 
   <!-- Custom Stylesheet with Cache Buster -->
-  <link rel="stylesheet" href="styles.css?v=20261211_v11">
+  <link rel="stylesheet" href="styles.css?v=20261211_v12">
 
   <!-- Critical Theme & High-Contrast Typography Styles (Zero-Cache Guarantee) -->
   <style id="theme-critical-styles">
@@ -510,6 +510,51 @@
         <p class="mt-2 sm:mt-4 text-xs sm:text-base text-slate-300 font-normal max-w-2xl mx-auto leading-relaxed">
           Convert local compensation to global purchasing power instantly using verified cost-of-living parity.
         </p>
+
+        <!-- UNIVERSAL QUICK-FIND SPOTLIGHT BAR (1-SECOND ACCESS TO ALL 57+ TOOLS) -->
+        <div id="universal-finder-wrap" class="mt-4 sm:mt-6 max-w-2xl mx-auto relative z-40">
+          <div class="spotlight-shell rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+            <i class="fa-solid fa-magnifying-glass text-[#38BDF8] text-sm shrink-0"></i>
+            <input
+              type="text"
+              id="universal-finder-input"
+              placeholder="Jump to any calculator: SIP, Home EMI, Income Tax, BMI, GST, Age..."
+              autocomplete="off"
+              class="w-full bg-transparent text-white text-xs sm:text-sm outline-none placeholder:text-slate-400 min-w-0"
+            >
+            <kbd class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-[#0B0F19] text-slate-400 border border-[#26334D] shrink-0">Ctrl+K</kbd>
+          </div>
+          <!-- Live Search Dropdown -->
+          <div id="universal-finder-results" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-[#161F30]/98 backdrop-blur-2xl rounded-xl border border-[#38BDF8]/50 shadow-2xl overflow-hidden text-left z-50 max-h-72 overflow-y-auto"></div>
+
+          <!-- 1-Tap Popular Tool Chips -->
+          <div class="mt-2.5 flex flex-wrap items-center justify-center gap-1.5">
+            <a href="finance-calculators.html?tool=sip" class="quick-chip px-2.5 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1">
+              <i class="fa-solid fa-chart-line text-[#A3E635] text-[10px]"></i><span>SIP</span>
+            </a>
+            <a href="loan-emi-calculators.html?tool=home-emi" class="quick-chip px-2.5 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1">
+              <i class="fa-solid fa-house-chimney text-[#38BDF8] text-[10px]"></i><span>Home EMI</span>
+            </a>
+            <a href="salary-tax-business-calculators.html?tool=ctc-inhand" class="quick-chip px-2.5 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1">
+              <i class="fa-solid fa-wallet text-emerald-400 text-[10px]"></i><span>CTC In-Hand</span>
+            </a>
+            <a href="salary-tax-business-calculators.html?tool=income-tax" class="quick-chip px-2.5 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1">
+              <i class="fa-solid fa-file-invoice-dollar text-emerald-400 text-[10px]"></i><span>Income Tax</span>
+            </a>
+            <a href="relocate-vs-remote.html" class="quick-chip px-2.5 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1">
+              <i class="fa-solid fa-plane-departure text-[#38BDF8] text-[10px]"></i><span>Relocate vs Remote</span>
+            </a>
+            <a href="health-fitness-calculators.html?tool=bmi" class="quick-chip px-2.5 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1">
+              <i class="fa-solid fa-weight-scale text-rose-400 text-[10px]"></i><span>BMI</span>
+            </a>
+            <a href="daily-utility-calculators.html?tool=age" class="quick-chip px-2.5 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1">
+              <i class="fa-solid fa-cake-candles text-amber-400 text-[10px]"></i><span>Age</span>
+            </a>
+            <a href="calculators.html" class="quick-chip px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1 border-[#A3E635]/40">
+              <i class="fa-solid fa-border-all text-[#A3E635] text-[10px]"></i><span>All 50+ Tools →</span>
+            </a>
+          </div>
+        </div>
       </div>
 
       <!-- DUAL-INPUT CALCULATOR BAR (FROSTED GLASS PANEL) -->
@@ -1490,7 +1535,7 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <a href="finance-calculators.html" class="p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-[#A3E635]/60 transition-all space-y-1.5 min-w-0">
+            <a href="finance-calculators.html" class="bento-hover-card bento-lime p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-[#A3E635]/60 space-y-1.5 min-w-0">
               <div class="flex items-center justify-between text-[10px] font-mono text-[#A3E635] font-bold">
                 <span>FINANCE</span><span>13 TOOLS</span>
               </div>
@@ -1498,7 +1543,7 @@
               <p class="text-[11px] text-slate-400 line-clamp-2">SIP, Lumpsum, SWP, FD, RD, PPF, NPS, Retirement, CAGR, Inflation.</p>
             </a>
 
-            <a href="loan-emi-calculators.html" class="p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-[#38BDF8]/60 transition-all space-y-1.5 min-w-0">
+            <a href="loan-emi-calculators.html" class="bento-hover-card bento-sky p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-[#38BDF8]/60 space-y-1.5 min-w-0">
               <div class="flex items-center justify-between text-[10px] font-mono text-[#38BDF8] font-bold">
                 <span>LOAN / EMI</span><span>6 TOOLS</span>
               </div>
@@ -1506,7 +1551,7 @@
               <p class="text-[11px] text-slate-400 line-clamp-2">Home EMI, Car EMI, Personal, Int'l PITI Mortgage, Prepayment, Eligibility.</p>
             </a>
 
-            <a href="salary-tax-business-calculators.html" class="p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-emerald-400/60 transition-all space-y-1.5 min-w-0">
+            <a href="salary-tax-business-calculators.html" class="bento-hover-card bento-emerald p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-emerald-400/60 space-y-1.5 min-w-0">
               <div class="flex items-center justify-between text-[10px] font-mono text-emerald-400 font-bold">
                 <span>TAX &amp; BIZ</span><span>12 TOOLS</span>
               </div>
@@ -1514,7 +1559,7 @@
               <p class="text-[11px] text-slate-400 line-clamp-2">CTC In-Hand, Old/New Tax, HRA, Gratuity, EPF, GST, VAT, Margin, FX.</p>
             </a>
 
-            <a href="health-fitness-calculators.html" class="p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-rose-400/60 transition-all space-y-1.5 min-w-0">
+            <a href="health-fitness-calculators.html" class="bento-hover-card bento-rose p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-rose-400/60 space-y-1.5 min-w-0">
               <div class="flex items-center justify-between text-[10px] font-mono text-rose-400 font-bold">
                 <span>HEALTH</span><span>9 TOOLS</span>
               </div>
@@ -1522,7 +1567,7 @@
               <p class="text-[11px] text-slate-400 line-clamp-2">BMI, TDEE Calories, BMR, Macros, Body Fat %, Water, Pregnancy, Ovulation.</p>
             </a>
 
-            <a href="daily-utility-calculators.html" class="p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-amber-400/60 transition-all space-y-1.5 min-w-0">
+            <a href="daily-utility-calculators.html" class="bento-hover-card bento-amber p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-amber-400/60 space-y-1.5 min-w-0">
               <div class="flex items-center justify-between text-[10px] font-mono text-amber-400 font-bold">
                 <span>UTILITY</span><span>10 TOOLS</span>
               </div>
@@ -2682,7 +2727,7 @@
   </nav>
 
   <!-- Scripts with Cache Buster -->
-  <script src="data.js?v=20261211_v11"></script>
-  <script src="app.js?v=20261211_v11"></script>
+  <script src="data.js?v=20261211_v12"></script>
+  <script src="app.js?v=20261211_v12"></script>
 </body>
 </html>

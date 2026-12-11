@@ -2566,6 +2566,115 @@ document.addEventListener('DOMContentLoaded', () => {
     calcFxRemittance();
   }
 
+  // --- 18. Universal Quick-Find Command Spotlight (All 57+ Calculators) ---
+  function initUniversalFinder() {
+    const finderInput = document.getElementById('universal-finder-input');
+    const finderResults = document.getElementById('universal-finder-results');
+    const finderWrap = document.getElementById('universal-finder-wrap');
+    if (!finderInput || !finderResults) return;
+
+    const QUICK_CATALOG = [
+      { n: 'PPP Salary Equalizer', c: 'Core PPP', u: '#equalizer', k: 'ppp remote salary equalizer parity world bank', i: 'fa-scale-balanced', col: 'text-[#A3E635]' },
+      { n: 'Relocate vs Remote Savings', c: 'Arbitrage', u: 'relocate-vs-remote.html', k: 'relocate abroad remote india visa savings', i: 'fa-plane-departure', col: 'text-[#38BDF8]' },
+      { n: 'FX & Remittance Fee Saver', c: 'Forex', u: 'fx-remittance-saver.html', k: 'fx remittance swift bank wire paypal wise', i: 'fa-money-bill-transfer', col: 'text-emerald-400' },
+      { n: 'Freelance Hourly & Retainer Rate', c: 'Business', u: 'hourly-rate-calculator.html', k: 'hourly rate freelance retainer billing 44ada', i: 'fa-stopwatch', col: 'text-[#A3E635]' },
+      { n: 'Gross vs Net Tax & DTAA Estimator', c: 'Tax', u: '#tax-estimator', k: 'tax estimator contractor employee w8ben dtaa', i: 'fa-receipt', col: 'text-emerald-400' },
+      { n: 'SIP Calculator', c: 'Finance', u: 'finance-calculators.html?tool=sip', k: 'sip mutual fund monthly investment', i: 'fa-chart-line', col: 'text-[#A3E635]' },
+      { n: 'Lumpsum Calculator', c: 'Finance', u: 'finance-calculators.html?tool=lumpsum', k: 'lumpsum one time investment wealth', i: 'fa-sack-dollar', col: 'text-[#A3E635]' },
+      { n: 'SWP Calculator', c: 'Finance', u: 'finance-calculators.html?tool=swp', k: 'swp systematic withdrawal monthly pension', i: 'fa-hand-holding-dollar', col: 'text-[#A3E635]' },
+      { n: 'Compound Interest Calculator', c: 'Finance', u: 'finance-calculators.html?tool=compound', k: 'compound interest yield', i: 'fa-percent', col: 'text-[#A3E635]' },
+      { n: 'Simple Interest Calculator', c: 'Finance', u: 'finance-calculators.html?tool=simple', k: 'simple interest byaj', i: 'fa-coins', col: 'text-[#A3E635]' },
+      { n: 'FD (Fixed Deposit) Calculator', c: 'Finance', u: 'finance-calculators.html?tool=fd', k: 'fd fixed deposit bank maturity', i: 'fa-landmark', col: 'text-[#A3E635]' },
+      { n: 'RD (Recurring Deposit) Calculator', c: 'Finance', u: 'finance-calculators.html?tool=rd', k: 'rd recurring deposit monthly', i: 'fa-piggy-bank', col: 'text-[#A3E635]' },
+      { n: 'PPF Calculator', c: 'Finance', u: 'finance-calculators.html?tool=ppf', k: 'ppf public provident fund 15 year tax free', i: 'fa-shield-halved', col: 'text-[#A3E635]' },
+      { n: 'NPS Calculator', c: 'Finance', u: 'finance-calculators.html?tool=nps', k: 'nps national pension system retirement', i: 'fa-umbrella', col: 'text-[#A3E635]' },
+      { n: 'Retirement Corpus Calculator', c: 'Finance', u: 'finance-calculators.html?tool=retirement', k: 'retirement corpus fire fund', i: 'fa-sun', col: 'text-[#A3E635]' },
+      { n: 'Inflation Calculator', c: 'Finance', u: 'finance-calculators.html?tool=inflation', k: 'inflation purchasing power future cost', i: 'fa-arrow-trend-up', col: 'text-[#A3E635]' },
+      { n: 'CAGR Calculator', c: 'Finance', u: 'finance-calculators.html?tool=cagr', k: 'cagr annual growth rate', i: 'fa-rocket', col: 'text-[#A3E635]' },
+      { n: 'Stock Average Calculator', c: 'Finance', u: 'finance-calculators.html?tool=stock-avg', k: 'stock average share buy price', i: 'fa-layer-group', col: 'text-[#A3E635]' },
+      { n: 'Home Loan EMI Calculator', c: 'Loans/EMI', u: 'loan-emi-calculators.html?tool=home-emi', k: 'home loan emi housing', i: 'fa-house-chimney', col: 'text-[#38BDF8]' },
+      { n: 'Car / Bike Loan EMI Calculator', c: 'Loans/EMI', u: 'loan-emi-calculators.html?tool=car-emi', k: 'car bike vehicle auto loan emi', i: 'fa-car-side', col: 'text-[#38BDF8]' },
+      { n: 'Personal Loan EMI Calculator', c: 'Loans/EMI', u: 'loan-emi-calculators.html?tool=personal-emi', k: 'personal loan emi', i: 'fa-credit-card', col: 'text-[#38BDF8]' },
+      { n: 'International Mortgage (PITI)', c: 'Loans/EMI', u: 'loan-emi-calculators.html?tool=mortgage', k: 'mortgage piti property tax insurance', i: 'fa-building-columns', col: 'text-[#38BDF8]' },
+      { n: 'Loan Prepayment / Foreclosure', c: 'Loans/EMI', u: 'loan-emi-calculators.html?tool=prepayment', k: 'prepayment foreclosure extra emi interest save', i: 'fa-scissors', col: 'text-[#38BDF8]' },
+      { n: 'Loan Eligibility Calculator', c: 'Loans/EMI', u: 'loan-emi-calculators.html?tool=loan-eligibility', k: 'loan eligibility foir salary', i: 'fa-check-double', col: 'text-[#38BDF8]' },
+      { n: 'CTC to In-Hand Salary', c: 'Salary/Tax', u: 'salary-tax-business-calculators.html?tool=ctc-inhand', k: 'ctc in hand salary take home pf', i: 'fa-wallet', col: 'text-emerald-400' },
+      { n: 'Income Tax (Old vs New Regime)', c: 'Salary/Tax', u: 'salary-tax-business-calculators.html?tool=income-tax', k: 'income tax old new regime 80c slab', i: 'fa-file-invoice-dollar', col: 'text-emerald-400' },
+      { n: 'HRA Exemption Calculator', c: 'Salary/Tax', u: 'salary-tax-business-calculators.html?tool=hra', k: 'hra house rent exemption tax', i: 'fa-house-user', col: 'text-emerald-400' },
+      { n: 'Gratuity Calculator', c: 'Salary/Tax', u: 'salary-tax-business-calculators.html?tool=gratuity', k: 'gratuity 5 years service payout', i: 'fa-award', col: 'text-emerald-400' },
+      { n: 'EPF Calculator', c: 'Salary/Tax', u: 'salary-tax-business-calculators.html?tool=epf', k: 'epf provident fund balance', i: 'fa-vault', col: 'text-emerald-400' },
+      { n: 'Salary Hike / Appraisal', c: 'Salary/Tax', u: 'salary-tax-business-calculators.html?tool=salary-hike', k: 'salary hike appraisal increment percentage', i: 'fa-arrow-up-right-dots', col: 'text-emerald-400' },
+      { n: 'GST Calculator (India)', c: 'Business', u: 'salary-tax-business-calculators.html?tool=gst', k: 'gst 5 12 18 28 cgst sgst india', i: 'fa-receipt', col: 'text-emerald-400' },
+      { n: 'VAT / Sales Tax Calculator', c: 'Business', u: 'salary-tax-business-calculators.html?tool=vat', k: 'vat sales tax uk eu uae', i: 'fa-globe', col: 'text-emerald-400' },
+      { n: 'Profit Margin & Markup', c: 'Business', u: 'salary-tax-business-calculators.html?tool=profit-margin', k: 'profit margin markup business pricing', i: 'fa-chart-pie', col: 'text-emerald-400' },
+      { n: 'Discount Calculator', c: 'Business', u: 'salary-tax-business-calculators.html?tool=discount', k: 'discount sale price mrp coupon', i: 'fa-tags', col: 'text-emerald-400' },
+      { n: 'Currency Converter (21 Currencies)', c: 'Business', u: 'salary-tax-business-calculators.html?tool=currency-converter', k: 'currency converter usd inr gbp eur', i: 'fa-money-bill-transfer', col: 'text-emerald-400' },
+      { n: 'BMI (Body Mass Index)', c: 'Health', u: 'health-fitness-calculators.html?tool=bmi', k: 'bmi body mass index weight height', i: 'fa-weight-scale', col: 'text-rose-400' },
+      { n: 'Calorie (TDEE) Calculator', c: 'Health', u: 'health-fitness-calculators.html?tool=tdee', k: 'calorie tdee weight loss gain maintain', i: 'fa-fire-flame-curved', col: 'text-rose-400' },
+      { n: 'BMR Calculator', c: 'Health', u: 'health-fitness-calculators.html?tool=bmr', k: 'bmr basal metabolic rate resting', i: 'fa-heart-pulse', col: 'text-rose-400' },
+      { n: 'Macro (Protein, Carbs, Fat)', c: 'Health', u: 'health-fitness-calculators.html?tool=macro', k: 'macro protein carbs fat keto diet', i: 'fa-drumstick-bite', col: 'text-rose-400' },
+      { n: 'Ideal Body Weight', c: 'Health', u: 'health-fitness-calculators.html?tool=ideal-weight', k: 'ideal body weight height', i: 'fa-person', col: 'text-rose-400' },
+      { n: 'Body Fat Percentage', c: 'Health', u: 'health-fitness-calculators.html?tool=body-fat', k: 'body fat percentage waist neck navy', i: 'fa-ruler', col: 'text-rose-400' },
+      { n: 'Water Intake Calculator', c: 'Health', u: 'health-fitness-calculators.html?tool=water-intake', k: 'water intake hydration liters', i: 'fa-glass-water', col: 'text-rose-400' },
+      { n: 'Pregnancy Due Date', c: 'Health', u: 'health-fitness-calculators.html?tool=pregnancy', k: 'pregnancy due date baby trimester lmp', i: 'fa-baby-carriage', col: 'text-rose-400' },
+      { n: 'Ovulation & Fertility Window', c: 'Health', u: 'health-fitness-calculators.html?tool=ovulation', k: 'ovulation fertility cycle period', i: 'fa-calendar-heart', col: 'text-rose-400' },
+      { n: 'Exact Age Calculator', c: 'Utility', u: 'daily-utility-calculators.html?tool=age', k: 'age calculator birthday dob', i: 'fa-cake-candles', col: 'text-amber-400' },
+      { n: 'Date Difference & Workdays', c: 'Utility', u: 'daily-utility-calculators.html?tool=date-diff', k: 'date difference days weeks workdays', i: 'fa-calendar-days', col: 'text-amber-400' },
+      { n: 'Percentage Calculator', c: 'Utility', u: 'daily-utility-calculators.html?tool=percentage', k: 'percentage increase decrease math', i: 'fa-percent', col: 'text-amber-400' },
+      { n: 'CGPA to Percentage / GPA', c: 'Utility', u: 'daily-utility-calculators.html?tool=cgpa', k: 'cgpa percentage gpa marks student', i: 'fa-graduation-cap', col: 'text-amber-400' },
+      { n: 'Universal Unit Converter', c: 'Utility', u: 'daily-utility-calculators.html?tool=unit-converter', k: 'unit converter cm feet kg lbs km miles celsius', i: 'fa-ruler-combined', col: 'text-amber-400' },
+      { n: 'Fuel Cost & Mileage', c: 'Utility', u: 'daily-utility-calculators.html?tool=fuel-cost', k: 'fuel cost mileage petrol diesel trip', i: 'fa-gas-pump', col: 'text-amber-400' },
+      { n: 'Electricity Bill (kWh)', c: 'Utility', u: 'daily-utility-calculators.html?tool=electricity-bill', k: 'electricity bill bijli kwh watts ac', i: 'fa-bolt', col: 'text-amber-400' },
+      { n: 'Time Zone Converter', c: 'Utility', u: 'daily-utility-calculators.html?tool=timezone', k: 'time zone timezone ist est pst gmt', i: 'fa-clock', col: 'text-amber-400' },
+      { n: 'Strong Password Generator', c: 'Utility', u: 'daily-utility-calculators.html?tool=password', k: 'password generator random strong security', i: 'fa-key', col: 'text-amber-400' },
+      { n: 'Tip & Bill Split Calculator', c: 'Utility', u: 'daily-utility-calculators.html?tool=tip-split', k: 'tip bill split restaurant friends', i: 'fa-utensils', col: 'text-amber-400' }
+    ];
+
+    const renderMatches = (query) => {
+      const q = query.toLowerCase().trim();
+      if (!q) {
+        finderResults.classList.add('hidden');
+        return;
+      }
+      const matches = QUICK_CATALOG.filter(item => item.n.toLowerCase().includes(q) || item.k.includes(q) || item.c.toLowerCase().includes(q)).slice(0, 8);
+      if (matches.length === 0) {
+        finderResults.innerHTML = `<div class="px-4 py-3 text-xs text-slate-400">No tool found for "${query}". Try <a href="calculators.html" class="text-[#A3E635] underline">All 50+ Directory</a>.</div>`;
+      } else {
+        finderResults.innerHTML = matches.map(m => `
+          <a href="${m.u}" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#1D2A42] transition-colors border-b border-[#26334D]/50 last:border-b-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <i class="fa-solid ${m.i} ${m.col} text-xs shrink-0"></i>
+              <span class="text-xs font-bold text-white truncate">${m.n}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-[#0B0F19] text-slate-400 border border-[#26334D] shrink-0">${m.c}</span>
+          </a>
+        `).join('');
+      }
+      finderResults.classList.remove('hidden');
+    };
+
+    const debouncedFinder = debounce((v) => renderMatches(v), 70);
+    finderInput.addEventListener('input', (e) => debouncedFinder(e.target.value));
+    finderInput.addEventListener('focus', () => {
+      if (finderInput.value.trim()) finderResults.classList.remove('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (finderWrap && !finderWrap.contains(e.target)) {
+        finderResults.classList.add('hidden');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        finderInput.focus();
+      } else if (e.key === 'Escape') {
+        finderResults.classList.add('hidden');
+      }
+    });
+  }
+
   // --- Initialize App ---
   initCurrencies();
   initHiddenSelects();
@@ -2575,4 +2684,5 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCorridors();
   initTreatySelectors();
   initGlobalCalculatorSuite();
+  initUniversalFinder();
 });

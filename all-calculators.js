@@ -1682,20 +1682,65 @@
       }
 
       if (actionBar) {
-        if (res.primary.copyable) {
-          actionBar.classList.remove('hidden');
-          actionBar.innerHTML = `
-            <button type="button" id="suite-regen-btn" class="px-4 py-2 rounded-lg bg-[#1D2A42] hover:bg-[#26334D] text-white border border-[#38BDF8]/50 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+        actionBar.classList.remove('hidden');
+        const summaryLines = [
+          `${activeCalc.name} — PayEquator`,
+          `${res.primary.label}: ${res.primary.val} (${res.primary.sub})`,
+          `${res.secondary.label}: ${res.secondary.val}`,
+          `${res.tertiary.label}: ${res.tertiary.val}`
+        ].join(' | ');
+
+        actionBar.innerHTML = `
+          ${res.primary.copyable ? `
+            <button type="button" id="suite-regen-btn" class="px-3.5 py-2 rounded-lg bg-[#1D2A42] hover:bg-[#26334D] text-white border border-[#38BDF8]/50 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
               <i class="fa-solid fa-rotate text-[#38BDF8]"></i> <span>Generate New</span>
             </button>
-            <button type="button" id="suite-copy-btn" data-copy-val="${escapeHtml(res.primary.val)}" class="px-4 py-2 rounded-lg btn-neon-primary text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <button type="button" id="suite-copy-btn" data-copy-val="${escapeHtml(res.primary.val)}" class="px-3.5 py-2 rounded-lg btn-neon-primary text-xs font-bold flex items-center gap-1.5 cursor-pointer">
               <i class="fa-solid fa-copy"></i> <span>Copy Password</span>
             </button>
-          `;
-        } else {
-          actionBar.classList.add('hidden');
-          actionBar.innerHTML = '';
+          ` : `
+            <button type="button" id="suite-copy-btn" data-copy-val="${escapeHtml(summaryLines)}" class="px-3.5 py-2 rounded-lg btn-neon-primary text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-copy"></i> <span>Copy Result Summary</span>
+            </button>
+          `}
+          <button type="button" id="suite-reset-btn" class="px-3.5 py-2 rounded-lg bg-[#0B0F19] hover:bg-[#1D2A42] text-slate-300 hover:text-white border border-[#26334D] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors">
+            <i class="fa-solid fa-rotate-left text-[#38BDF8]"></i> <span>Reset Defaults</span>
+          </button>
+        `;
+      }
+    }
+
+    function trackRecentTool(calcId) {
+      try {
+        const raw = localStorage.getItem('payequator_recent_tools');
+        let arr = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(arr)) arr = [];
+        arr = [calcId, ...arr.filter(id => id !== calcId)].slice(0, 4);
+        localStorage.setItem('payequator_recent_tools', JSON.stringify(arr));
+      } catch {}
+    }
+
+    function renderRecentBar() {
+      const recentWrap = document.getElementById('suite-recent-bar');
+      if (!recentWrap) return;
+      try {
+        const raw = localStorage.getItem('payequator_recent_tools');
+        const ids = raw ? JSON.parse(raw) : [];
+        const matches = ids.map(id => availableCalcs.find(c => c.id === id)).filter(Boolean);
+        if (matches.length <= 1) {
+          recentWrap.classList.add('hidden');
+          return;
         }
+        recentWrap.classList.remove('hidden');
+        recentWrap.innerHTML = `<span class="text-[10px] font-mono uppercase tracking-wider text-slate-400 mr-1 shrink-0">Recent:</span>` +
+          matches.map(c => `
+            <button type="button" data-recent-id="${c.id}" class="quick-chip px-2.5 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1 cursor-pointer ${c.id === activeCalc.id ? 'border-[#A3E635]' : ''}">
+              <i class="fa-solid ${c.icon} text-[#38BDF8] text-[10px]"></i>
+              <span>${escapeHtml(c.name)}</span>
+            </button>
+          `).join('');
+      } catch {
+        recentWrap.classList.add('hidden');
       }
     }
 
@@ -1739,8 +1784,25 @@
         }).join('');
       }
 
+      trackRecentTool(activeCalc.id);
+      renderRecentBar();
       renderPills(searchInput ? searchInput.value : '');
       renderOutputs();
+    }
+
+    const recentWrapEl = document.getElementById('suite-recent-bar');
+    if (recentWrapEl) {
+      recentWrapEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-recent-id]');
+        if (!btn) return;
+        const found = availableCalcs.find(c => c.id === btn.getAttribute('data-recent-id'));
+        if (!found) return;
+        activeCalc = found;
+        const u = new URL(window.location.href);
+        u.searchParams.set('tool', activeCalc.id);
+        window.history.replaceState({}, '', u.toString());
+        renderActiveCalculator();
+      });
     }
 
     // Event Delegation on Pill Selector
@@ -1795,11 +1857,16 @@
       });
     }
 
-    // Copy / Regenerate Action Bar
+    // Copy / Regenerate / Reset Action Bar
     if (actionBar) {
       actionBar.addEventListener('click', (e) => {
         if (e.target.closest('#suite-regen-btn')) {
           renderOutputs();
+        }
+        if (e.target.closest('#suite-reset-btn')) {
+          stateValues[activeCalc.id] = getDefaults(activeCalc);
+          renderActiveCalculator();
+          return;
         }
         const copyBtn = e.target.closest('#suite-copy-btn');
         if (copyBtn) {
@@ -1824,6 +1891,13 @@
         health: 'health-fitness-calculators.html',
         utility: 'daily-utility-calculators.html'
       };
+      const bentoBorderMap = {
+        finance: 'bento-lime',
+        loans: 'bento-sky',
+        business: 'bento-emerald',
+        health: 'bento-rose',
+        utility: 'bento-amber'
+      };
       const renderDirectory = (q = '') => {
         const clean = q.toLowerCase().trim();
         dirContainer.innerHTML = Object.keys(CATEGORY_META).map(catKey => {
@@ -1831,7 +1905,7 @@
           const items = CALCULATORS.filter(c => c.category === catKey && (!clean || c.name.toLowerCase().includes(clean) || c.desc.toLowerCase().includes(clean)));
           if (items.length === 0) return '';
           return `
-            <div class="glass-panel p-4 sm:p-6 space-y-4">
+            <div class="glass-panel p-4 sm:p-6 space-y-4 ${bentoBorderMap[catKey] || ''}">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#26334D] pb-3">
                 <div>
                   <h2 class="text-lg sm:text-xl font-bold text-white">${meta.title}</h2>
@@ -1843,7 +1917,7 @@
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 ${items.map(c => `
-                  <a href="${pageMap[catKey]}?tool=${c.id}" class="p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-[#A3E635]/60 transition-all flex items-start gap-3 group min-w-0">
+                  <a href="${pageMap[catKey]}?tool=${c.id}" class="bento-hover-card p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-[#A3E635]/60 flex items-start gap-3 group min-w-0">
                     <div class="w-8 h-8 rounded-lg bg-[#161F30] border border-[#26334D] flex items-center justify-center shrink-0">
                       <i class="fa-solid ${c.icon} ${meta.color} text-xs"></i>
                     </div>

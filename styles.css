@@ -276,9 +276,85 @@ html.light-mode #sc-percentile-badge.bg-slate-800 {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-app) !important;
-  border-radius: 12px;
+  border-radius: 14px;
   box-shadow: var(--shadow-card);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.bento-hover-card {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.bento-hover-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -8px rgba(56, 189, 248, 0.18);
+}
+
+.bento-lime { border-top: 3px solid #A3E635 !important; }
+.bento-sky { border-top: 3px solid #38BDF8 !important; }
+.bento-emerald { border-top: 3px solid #10B981 !important; }
+.bento-rose { border-top: 3px solid #FB7185 !important; }
+.bento-amber { border-top: 3px solid #FBBF24 !important; }
+
+html.light-mode .bento-lime { border-top: 3px solid #16A34A !important; }
+html.light-mode .bento-sky { border-top: 3px solid #0284C7 !important; }
+html.light-mode .bento-emerald { border-top: 3px solid #059669 !important; }
+html.light-mode .bento-rose { border-top: 3px solid #E11D48 !important; }
+html.light-mode .bento-amber { border-top: 3px solid #D97706 !important; }
+
+/* Universal Command Spotlight Bar */
+.spotlight-shell {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-app);
+  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.12);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.spotlight-shell:focus-within {
+  border-color: var(--accent-sky);
+  box-shadow: 0 14px 36px -10px rgba(56, 189, 248, 0.25), 0 0 0 2px rgba(56, 189, 248, 0.2);
+}
+
+html.light-mode .spotlight-shell {
+  background: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08) !important;
+}
+
+html.light-mode #universal-finder-results {
+  background: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14) !important;
+}
+
+html.light-mode #universal-finder-results a:hover {
+  background-color: #F1F5F9 !important;
+}
+
+.quick-chip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-app);
+  color: var(--text-secondary);
+  transition: all 0.18s ease;
+}
+
+.quick-chip:hover {
+  border-color: var(--accent-neon);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+html.light-mode .quick-chip {
+  background: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  color: #334155 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+html.light-mode .quick-chip:hover {
+  border-color: #0284C7 !important;
+  color: #0F172A !important;
+  background: #F0F9FF !important;
 }
 
 .glass-panel-elevated {
