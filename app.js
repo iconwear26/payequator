@@ -155,6 +155,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- 1. Populate Currencies & Dropdowns ---
   function initCurrencies() {
+    if (!currencySelect) return;
     currencySelect.innerHTML = '';
     Object.keys(PPP_DATA.currencies).forEach(code => {
       const curr = PPP_DATA.currencies[code];
@@ -303,43 +304,55 @@ document.addEventListener('DOMContentLoaded', () => {
     if (type === 'target' && targetWrapper) targetWrapper.style.zIndex = '40';
   }
 
-  // Setup Combobox event listeners
-  homeComboboxTrigger.addEventListener('click', (e) => {
-    e.stopPropagation();
-    toggleCombobox('home');
-  });
+  // Setup Combobox event listeners (guarded for multi-page usage)
+  if (homeComboboxTrigger) {
+    homeComboboxTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleCombobox('home');
+    });
+  }
 
-  targetComboboxTrigger.addEventListener('click', (e) => {
-    e.stopPropagation();
-    toggleCombobox('target');
-  });
+  if (targetComboboxTrigger) {
+    targetComboboxTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleCombobox('target');
+    });
+  }
 
   // Delegated single click listeners on combobox lists (prevents listener leaks)
-  homeComboboxList.addEventListener('click', (e) => {
-    const item = e.target.closest('[data-loc-id]');
-    if (item) selectLocation('home', item.getAttribute('data-loc-id'));
-  });
+  if (homeComboboxList) {
+    homeComboboxList.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-loc-id]');
+      if (item) selectLocation('home', item.getAttribute('data-loc-id'));
+    });
+  }
 
-  targetComboboxList.addEventListener('click', (e) => {
-    const item = e.target.closest('[data-loc-id]');
-    if (item) selectLocation('target', item.getAttribute('data-loc-id'));
-  });
+  if (targetComboboxList) {
+    targetComboboxList.addEventListener('click', (e) => {
+      const item = e.target.closest('[data-loc-id]');
+      if (item) selectLocation('target', item.getAttribute('data-loc-id'));
+    });
+  }
 
   // Debounced Responsive Search Inputs
   const debouncedHomeSearch = debounce((val) => renderComboboxList('home', val), 80);
   const debouncedTargetSearch = debounce((val) => renderComboboxList('target', val), 80);
 
-  homeSearchInput.addEventListener('input', (e) => {
-    debouncedHomeSearch(e.target.value);
-  });
+  if (homeSearchInput) {
+    homeSearchInput.addEventListener('input', (e) => {
+      debouncedHomeSearch(e.target.value);
+    });
+  }
 
-  targetSearchInput.addEventListener('input', (e) => {
-    debouncedTargetSearch(e.target.value);
-  });
+  if (targetSearchInput) {
+    targetSearchInput.addEventListener('input', (e) => {
+      debouncedTargetSearch(e.target.value);
+    });
+  }
 
   // Prevent popover close on input click
-  homeComboboxMenu.addEventListener('click', (e) => e.stopPropagation());
-  targetComboboxMenu.addEventListener('click', (e) => e.stopPropagation());
+  if (homeComboboxMenu) homeComboboxMenu.addEventListener('click', (e) => e.stopPropagation());
+  if (targetComboboxMenu) targetComboboxMenu.addEventListener('click', (e) => e.stopPropagation());
 
   // Close menus on outside click or Escape key
   document.addEventListener('click', () => {
@@ -356,6 +369,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Populate hidden selects
   function initHiddenSelects() {
+    if (!homeLocationSelect || !targetLocationSelect) return;
     homeLocationSelect.innerHTML = '';
     targetLocationSelect.innerHTML = '';
     PPP_DATA.locations.forEach(loc => {
@@ -410,6 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- 3. Core Calculation Engine ---
   function calculate() {
+    if (!salaryInput || !currencySelect || !roleSelect || !pppAdjustedAmount) return;
     const rawSalary = parseFormattedNumber(salaryInput.value);
     const selectedCurrency = currencySelect.value;
     const selectedRole = roleSelect.value;
@@ -979,99 +994,115 @@ document.addEventListener('DOMContentLoaded', () => {
   const debouncedCalculate = debounce(calculate, 120);
 
   // Format salary input on user typing
-  salaryInput.addEventListener('input', (e) => {
-    const rawVal = e.target.value.replace(/[^0-9]/g, '');
-    if (rawVal) {
-      const num = parseInt(rawVal, 10);
-      e.target.value = num.toLocaleString('en-US');
-    }
-    debouncedCalculate();
-  });
+  if (salaryInput) {
+    salaryInput.addEventListener('input', (e) => {
+      const rawVal = e.target.value.replace(/[^0-9]/g, '');
+      if (rawVal) {
+        const num = parseInt(rawVal, 10);
+        e.target.value = num.toLocaleString('en-US');
+      }
+      debouncedCalculate();
+    });
+  }
 
-  currencySelect.addEventListener('change', calculate);
+  if (currencySelect) currencySelect.addEventListener('change', calculate);
   
-  roleSelect.addEventListener('change', () => {
-    const selectedLoc = PPP_DATA.locations.find(l => l.id === currentHomeId);
-    if (selectedLoc) {
-      const role = roleSelect.value;
-      const typicalSalary = selectedLoc.roleBenchmarks[role] || 100000;
-      salaryInput.value = formatNumber(typicalSalary);
-    }
-    calculate();
-  });
+  if (roleSelect) {
+    roleSelect.addEventListener('change', () => {
+      const selectedLoc = PPP_DATA.locations.find(l => l.id === currentHomeId);
+      if (selectedLoc && salaryInput) {
+        const role = roleSelect.value;
+        const typicalSalary = selectedLoc.roleBenchmarks[role] || 100000;
+        salaryInput.value = formatNumber(typicalSalary);
+      }
+      calculate();
+    });
+  }
 
   // Calculator Form Submit
-  calculatorForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    calculate();
-    const resultsElem = document.getElementById('results-dashboard');
-    if (resultsElem) {
-      resultsElem.scrollIntoView({ behavior: 'smooth' });
-    }
-  });
+  if (calculatorForm) {
+    calculatorForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      calculate();
+      const resultsElem = document.getElementById('results-dashboard');
+      if (resultsElem) {
+        resultsElem.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
 
   // Quick salary presets (Mid, Senior, Staff)
-  salaryPresets.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-preset]');
-    if (!btn) return;
-    const preset = btn.getAttribute('data-preset');
-    const selectedLoc = PPP_DATA.locations.find(l => l.id === currentHomeId);
-    if (!selectedLoc) return;
+  if (salaryPresets) {
+    salaryPresets.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-preset]');
+      if (!btn) return;
+      const preset = btn.getAttribute('data-preset');
+      const selectedLoc = PPP_DATA.locations.find(l => l.id === currentHomeId);
+      if (!selectedLoc) return;
 
-    let targetRole = 'Senior Software Engineer';
-    if (preset === 'junior') targetRole = 'Mid-level Software Engineer';
-    if (preset === 'staff') targetRole = 'Staff / Lead Engineer';
+      let targetRole = 'Senior Software Engineer';
+      if (preset === 'junior') targetRole = 'Mid-level Software Engineer';
+      if (preset === 'staff') targetRole = 'Staff / Lead Engineer';
 
-    roleSelect.value = targetRole;
-    const salary = selectedLoc.roleBenchmarks[targetRole] || 100000;
-    salaryInput.value = formatNumber(salary);
-    calculate();
-  });
+      if (roleSelect) roleSelect.value = targetRole;
+      const salary = selectedLoc.roleBenchmarks[targetRole] || 100000;
+      if (salaryInput) salaryInput.value = formatNumber(salary);
+      calculate();
+    });
+  }
 
   // Annual vs Monthly Toggles
-  toggleAnnual.addEventListener('click', () => {
-    currentPeriod = 'annual';
-    toggleAnnual.className = "px-3 py-1 rounded-md text-xs font-semibold bg-[#10B981] text-slate-900 shadow transition-all";
-    toggleMonthly.className = "px-3 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white transition-all";
-    calculate();
-  });
+  if (toggleAnnual && toggleMonthly) {
+    toggleAnnual.addEventListener('click', () => {
+      currentPeriod = 'annual';
+      toggleAnnual.className = "px-3 py-1 rounded-md text-xs font-semibold bg-[#10B981] text-slate-900 shadow transition-all";
+      toggleMonthly.className = "px-3 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white transition-all";
+      calculate();
+    });
 
-  toggleMonthly.addEventListener('click', () => {
-    currentPeriod = 'monthly';
-    toggleMonthly.className = "px-3 py-1 rounded-md text-xs font-semibold bg-[#10B981] text-slate-900 shadow transition-all";
-    toggleAnnual.className = "px-3 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white transition-all";
-    calculate();
-  });
+    toggleMonthly.addEventListener('click', () => {
+      currentPeriod = 'monthly';
+      toggleMonthly.className = "px-3 py-1 rounded-md text-xs font-semibold bg-[#10B981] text-slate-900 shadow transition-all";
+      toggleAnnual.className = "px-3 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white transition-all";
+      calculate();
+    });
+  }
 
   // Tax Mode Toggles (Employee vs Contractor - preserves responsive mobile full-width layout)
-  taxModeEmp.addEventListener('click', () => {
-    isContractor = false;
-    taxModeEmp.className = "w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold bg-[#1D2A42] text-white text-center cursor-pointer transition-colors whitespace-nowrap";
-    taxModeContractor.className = "w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white text-center cursor-pointer transition-colors whitespace-nowrap";
-    calculate();
-  });
+  if (taxModeEmp && taxModeContractor) {
+    taxModeEmp.addEventListener('click', () => {
+      isContractor = false;
+      taxModeEmp.className = "w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold bg-[#1D2A42] text-white text-center cursor-pointer transition-colors whitespace-nowrap";
+      taxModeContractor.className = "w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white text-center cursor-pointer transition-colors whitespace-nowrap";
+      calculate();
+    });
 
-  taxModeContractor.addEventListener('click', () => {
-    isContractor = true;
-    taxModeContractor.className = "w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold bg-[#1D2A42] text-[#A3E635] text-center cursor-pointer transition-colors whitespace-nowrap";
-    taxModeEmp.className = "w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white text-center cursor-pointer transition-colors whitespace-nowrap";
-    calculate();
-  });
+    taxModeContractor.addEventListener('click', () => {
+      isContractor = true;
+      taxModeContractor.className = "w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold bg-[#1D2A42] text-[#A3E635] text-center cursor-pointer transition-colors whitespace-nowrap";
+      taxModeEmp.className = "w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white text-center cursor-pointer transition-colors whitespace-nowrap";
+      calculate();
+    });
+  }
 
   // Jump to scorecard button
-  jumpToScorecard.addEventListener('click', () => {
-    const scSection = document.getElementById('scorecard-section');
-    if (scSection) {
-      scSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  });
+  if (jumpToScorecard) {
+    jumpToScorecard.addEventListener('click', () => {
+      const scSection = document.getElementById('scorecard-section');
+      if (scSection) {
+        scSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
 
-  quickShareBtn.addEventListener('click', () => {
-    const scSection = document.getElementById('scorecard-section');
-    if (scSection) {
-      scSection.scrollIntoView({ behavior: 'smooth' });
-    }
-  });
+  if (quickShareBtn) {
+    quickShareBtn.addEventListener('click', () => {
+      const scSection = document.getElementById('scorecard-section');
+      if (scSection) {
+        scSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
 
   // --- Helper: Canvas Rounded Rectangle ---
   function drawCanvasRoundRect(ctx, x, y, width, height, radius, fill = false, stroke = false) {
@@ -1400,60 +1431,69 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- 8. Scorecard Action Button Bindings ---
-  downloadCardBtn.addEventListener('click', () => {
-    try {
-      downloadCardBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Rendering OG Card...';
-      setTimeout(() => {
-        exportScorecard1200x630();
+  if (downloadCardBtn) {
+    downloadCardBtn.addEventListener('click', () => {
+      try {
+        downloadCardBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Rendering OG Card...';
+        setTimeout(() => {
+          exportScorecard1200x630();
+          downloadCardBtn.innerHTML = '<i class="fa-solid fa-camera"></i> <span>Download Result Card (1200x630 OG)</span>';
+        }, 80);
+      } catch (err) {
+        console.error(err);
+        showToast('Export failed, please try again.');
         downloadCardBtn.innerHTML = '<i class="fa-solid fa-camera"></i> <span>Download Result Card (1200x630 OG)</span>';
-      }, 80);
-    } catch (err) {
-      console.error(err);
-      showToast('Export failed, please try again.');
-      downloadCardBtn.innerHTML = '<i class="fa-solid fa-camera"></i> <span>Download Result Card (1200x630 OG)</span>';
-    }
-  });
+      }
+    });
+  }
 
   // Share on LinkedIn
-  shareLinkedinBtn.addEventListener('click', () => {
-    const currentUrl = encodeURIComponent(window.location.href);
-    const title = encodeURIComponent(`I just evaluated my global remote salary on PayEquator Global! Discover your true Purchasing Power Parity:`);
-    const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${currentUrl}&summary=${title}`;
-    window.open(shareUrl, '_blank', 'width=600,height=500');
-  });
+  if (shareLinkedinBtn) {
+    shareLinkedinBtn.addEventListener('click', () => {
+      const currentUrl = encodeURIComponent(window.location.href);
+      const title = encodeURIComponent(`I just evaluated my global remote salary on PayEquator Global! Discover your true Purchasing Power Parity:`);
+      const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${currentUrl}&summary=${title}`;
+      window.open(shareUrl, '_blank', 'width=600,height=500');
+    });
+  }
 
   // Share on Twitter / X
-  shareTwitterBtn.addEventListener('click', () => {
-    const pppVal = pppAdjustedAmount.textContent;
-    const role = roleSelect.value;
-    const text = encodeURIComponent(`Calculated my remote ${role} salary parity with World Bank PPP data: equivalent to ${pppVal} in US purchasing power! 🚀 Check your true value:`);
-    const url = encodeURIComponent(window.location.href);
-    const tweetUrl = `https://twitter.com/intent/tweet?text=${text}&url=${url}&hashtags=RemoteWork,TechSalary,PayEquator,PPP`;
-    window.open(tweetUrl, '_blank', 'width=600,height=450');
-  });
+  if (shareTwitterBtn) {
+    shareTwitterBtn.addEventListener('click', () => {
+      const pppVal = pppAdjustedAmount.textContent;
+      const role = roleSelect.value;
+      const text = encodeURIComponent(`Calculated my remote ${role} salary parity with World Bank PPP data: equivalent to ${pppVal} in US purchasing power! 🚀 Check your true value:`);
+      const url = encodeURIComponent(window.location.href);
+      const tweetUrl = `https://twitter.com/intent/tweet?text=${text}&url=${url}&hashtags=RemoteWork,TechSalary,PayEquator,PPP`;
+      window.open(tweetUrl, '_blank', 'width=600,height=450');
+    });
+  }
 
   // Copy shareable link with query parameters
-  copyLinkBtn.addEventListener('click', () => {
-    const url = new URL(window.location.origin + window.location.pathname);
-    url.searchParams.set('salary', parseFormattedNumber(salaryInput.value));
-    url.searchParams.set('curr', currencySelect.value);
-    url.searchParams.set('home', currentHomeId);
-    url.searchParams.set('target', currentTargetId);
-    url.searchParams.set('role', roleSelect.value);
+  if (copyLinkBtn) {
+    copyLinkBtn.addEventListener('click', () => {
+      const url = new URL(window.location.origin + window.location.pathname);
+      url.searchParams.set('salary', parseFormattedNumber(salaryInput.value));
+      url.searchParams.set('curr', currencySelect.value);
+      url.searchParams.set('home', currentHomeId);
+      url.searchParams.set('target', currentTargetId);
+      url.searchParams.set('role', roleSelect.value);
 
-    navigator.clipboard.writeText(url.toString()).then(() => {
-      copyBtnText.textContent = 'Link Copied!';
-      showToast('Shareable audit URL copied to clipboard!');
-      setTimeout(() => {
-        copyBtnText.textContent = 'Copy Audit Link';
-      }, 2500);
-    }).catch(() => {
-      showToast('Failed to copy link.');
+      navigator.clipboard.writeText(url.toString()).then(() => {
+        copyBtnText.textContent = 'Link Copied!';
+        showToast('Shareable audit URL copied to clipboard!');
+        setTimeout(() => {
+          copyBtnText.textContent = 'Copy Audit Link';
+        }, 2500);
+      }).catch(() => {
+        showToast('Failed to copy link.');
+      });
     });
-  });
+  }
 
   // --- 8. URL Query Params Initializer ---
   function loadQueryParams() {
+    if (!salaryInput || !currencySelect || !roleSelect) return;
     const params = new URLSearchParams(window.location.search);
     if (params.has('home')) {
       const match = PPP_DATA.locations.find(l => l.id === params.get('home'));
@@ -1513,7 +1553,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Methodology Modal Handlers
-  openMethodologyBtn.addEventListener('click', () => openModal(methodologyModal));
+  if (openMethodologyBtn) openMethodologyBtn.addEventListener('click', () => openModal(methodologyModal));
   if (footerMethodologyBtn) footerMethodologyBtn.addEventListener('click', (e) => {
     e.preventDefault();
     openModal(methodologyModal);
