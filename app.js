@@ -1735,12 +1735,28 @@ document.addEventListener('DOMContentLoaded', () => {
   const feedToggleRecent = document.getElementById('feed-toggle-recent');
   const feedTogglePppSpread = document.getElementById('feed-toggle-ppp-spread');
 
-  // Populate submission home country options
-  if (subHomeCountrySelect && window.PPP_DATA && PPP_DATA.locations) {
-    subHomeCountrySelect.innerHTML = PPP_DATA.locations.map(loc => {
-      return `<option value="${loc.id}">${loc.country} ${loc.flag}</option>`;
-    }).join('');
+  // Helper to resolve location by canonical ID or legacy country slug
+  function resolveLocation(idOrSlug) {
+    if (typeof PPP_DATA === 'undefined' || !Array.isArray(PPP_DATA.locations)) return null;
+    if (!idOrSlug) return null;
+    const key = String(idOrSlug).toLowerCase();
+    return PPP_DATA.locations.find(l => l.id === idOrSlug)
+      || PPP_DATA.locations.find(l => l.country.toLowerCase() === key)
+      || PPP_DATA.locations.find(l => l.id.startsWith(key + '_'))
+      || null;
   }
+
+  // Populate submission home country options
+  function populateSubHomeCountrySelect() {
+    if (!subHomeCountrySelect || typeof PPP_DATA === 'undefined' || !Array.isArray(PPP_DATA.locations)) return;
+    const defaultLocId = resolveLocation(currentHomeId)?.id || 'in_blr_del';
+    subHomeCountrySelect.innerHTML = PPP_DATA.locations.map(loc => {
+      const isSelected = loc.id === defaultLocId ? 'selected' : '';
+      return `<option value="${loc.id}" ${isSelected}>${loc.country} ${loc.flag}</option>`;
+    }).join('');
+    subHomeCountrySelect.value = defaultLocId;
+  }
+  populateSubHomeCountrySelect();
 
   // Seed submissions list
   const DEFAULT_COMMUNITY_SUBMISSIONS = [
@@ -1749,7 +1765,7 @@ document.addEventListener('DOMContentLoaded', () => {
       role: 'Full-Stack Engineer',
       exp: '3-5 yrs',
       contractType: 'B2B Contractor',
-      homeId: 'india',
+      homeId: 'in_blr_del',
       employer: 'United States',
       employerFlag: '🇺🇸',
       monthlyPay: 4200,
@@ -1760,7 +1776,7 @@ document.addEventListener('DOMContentLoaded', () => {
       role: 'DevOps & SRE',
       exp: '6-9 yrs',
       contractType: 'B2B Contractor',
-      homeId: 'poland',
+      homeId: 'pl_waw_krk',
       employer: 'United States',
       employerFlag: '🇺🇸',
       monthlyPay: 6500,
@@ -1771,7 +1787,7 @@ document.addEventListener('DOMContentLoaded', () => {
       role: 'Backend Engineer',
       exp: '3-5 yrs',
       contractType: 'B2B Contractor',
-      homeId: 'brazil',
+      homeId: 'br_sp_rio',
       employer: 'United Kingdom',
       employerFlag: '🇬🇧',
       monthlyPay: 4800,
@@ -1782,7 +1798,7 @@ document.addEventListener('DOMContentLoaded', () => {
       role: 'Frontend Developer',
       exp: '1-2 yrs',
       contractType: 'B2B Contractor',
-      homeId: 'pakistan',
+      homeId: 'pk_khi_lhr',
       employer: 'Canada',
       employerFlag: '🇨🇦',
       monthlyPay: 2900,
@@ -1793,7 +1809,7 @@ document.addEventListener('DOMContentLoaded', () => {
       role: 'Mobile Engineer',
       exp: '3-5 yrs',
       contractType: 'Direct EOR Payroll',
-      homeId: 'philippines',
+      homeId: 'ph_mnl',
       employer: 'Australia',
       employerFlag: '🇦🇺',
       monthlyPay: 3400,
@@ -1804,7 +1820,7 @@ document.addEventListener('DOMContentLoaded', () => {
       role: 'Data & AI Engineer',
       exp: '6-9 yrs',
       contractType: 'B2B Contractor',
-      homeId: 'nigeria',
+      homeId: 'ng_los',
       employer: 'Germany',
       employerFlag: '🇩🇪',
       monthlyPay: 4500,
@@ -1814,7 +1830,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function getStoredSubmissions() {
     try {
-      const stored = localStorage.getItem('equalpay_community_salaries');
+      const stored = localStorage.getItem('payequator_community_salaries') || localStorage.getItem('equalpay_community_salaries');
       return stored ? JSON.parse(stored) : [];
     } catch {
       return [];
@@ -1858,10 +1874,11 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       communityFeedList.innerHTML = Object.keys(countryGroups).map(homeId => {
-        const loc = PPP_DATA.locations.find(l => l.id === homeId) || { name: homeId, country: homeId, flag: '🌐', ppp: 25.0, colIndex: 30 };
+        const loc = resolveLocation(homeId) || { name: homeId, country: homeId, flag: '🌐', index: 30 };
         const avgMonthly = Math.round(countryGroups[homeId].totalPay / countryGroups[homeId].count);
         const annualUsd = avgMonthly * 12;
-        const pppShare = Math.round(annualUsd / ((loc.colIndex || 30) / 100));
+        const costIdx = loc.index || loc.colIndex || 30;
+        const pppShare = Math.round(annualUsd / (costIdx / 100));
 
         return `
           <div class="p-3.5 rounded-xl bg-[#0B0F19]/90 border border-[#26334D] flex items-center justify-between gap-4">
@@ -1869,7 +1886,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <span class="text-2xl">${loc.flag}</span>
               <div>
                 <div class="text-xs font-bold text-white">${loc.country} Remote Averages</div>
-                <div class="text-[11px] text-slate-400">${countryGroups[homeId].count} submissions &bull; Cost Index: ${loc.colIndex}/100</div>
+                <div class="text-[11px] text-slate-400">${countryGroups[homeId].count} submissions &bull; Cost Index: ${costIdx}/100</div>
               </div>
             </div>
             <div class="text-right">
@@ -1884,7 +1901,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Default Recent Stream
     communityFeedList.innerHTML = filtered.map(sub => {
-      const loc = PPP_DATA.locations.find(l => l.id === sub.homeId) || { name: 'Global Hub', country: 'Global Hub', flag: '🌐', colIndex: 30 };
+      const loc = resolveLocation(sub.homeId) || { name: 'Global Hub', country: 'Global Hub', flag: '🌐', index: 30 };
       const annualPay = sub.monthlyPay * 12;
       const isRecent = sub.timestamp.includes('min') || sub.timestamp.includes('Just now');
 
@@ -1946,7 +1963,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const role = document.getElementById('sub-role')?.value || 'Full-Stack Engineer';
       const exp = document.getElementById('sub-exp')?.value || '3-5 yrs';
       const contractType = document.getElementById('sub-contract-type')?.value || 'B2B Contractor';
-      const homeId = document.getElementById('sub-home-country')?.value || 'india';
+      const homeId = document.getElementById('sub-home-country')?.value || 'in_blr_del';
       const employer = document.getElementById('sub-employer-country')?.value || 'United States';
       const monthlyPay = parseInt(document.getElementById('sub-monthly-pay')?.value, 10);
 
@@ -1978,7 +1995,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const existing = getStoredSubmissions();
       existing.unshift(newSubmission);
-      localStorage.setItem('equalpay_community_salaries', JSON.stringify(existing));
+      localStorage.setItem('payequator_community_salaries', JSON.stringify(existing));
 
       if (window.confetti) {
         window.confetti({
@@ -1991,6 +2008,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       showToast(`Thank you! Your anonymous ${role} report was added to the live feed.`);
       communitySalaryForm.reset();
+      populateSubHomeCountrySelect();
       renderCommunityFeed();
     });
   }
@@ -2116,8 +2134,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const resId = treatyResidenceSelect ? treatyResidenceSelect.value : currentHomeId;
     const clientJurisdiction = treatyClientSelect ? treatyClientSelect.value : 'us';
 
-    const loc = PPP_DATA.locations.find(l => l.id === resId) || PPP_DATA.locations[2]; // Default India
-    const treatyInfo = (PPP_DATA.contractorTreaties && PPP_DATA.contractorTreaties[resId]) || {
+    const loc = resolveLocation(resId) || PPP_DATA.locations[2]; // Default India
+    const treatySlugMap = {
+      in_blr_del: 'india',
+      pk_khi_lhr: 'pakistan',
+      pl_waw_krk: 'poland',
+      br_sp_rio: 'brazil',
+      ph_mnl: 'philippines',
+      mx_cdmx: 'mexico',
+      es_mad_bcn: 'spain',
+      vn_sgn_han: 'vietnam',
+      ae_dxb: 'uae'
+    };
+    const treatyKey = treatySlugMap[loc.id] || loc.country.toLowerCase();
+    const treatyInfo = (PPP_DATA.contractorTreaties && (PPP_DATA.contractorTreaties[resId] || PPP_DATA.contractorTreaties[treatyKey])) || {
       dtaaExists: true,
       article: 'OECD Model Article 7 (Business Profits)',
       usWithholding: '0% WHT with valid W-8BEN form filed (avoids 30% statutory withholding)',

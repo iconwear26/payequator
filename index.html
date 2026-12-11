@@ -111,7 +111,7 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 
   <!-- Custom Stylesheet with Cache Buster -->
-  <link rel="stylesheet" href="styles.css?v=20261101_v7">
+  <link rel="stylesheet" href="styles.css?v=20261211_v8">
 
   <!-- Critical Theme & High-Contrast Typography Styles (Zero-Cache Guarantee) -->
   <style id="theme-critical-styles">
@@ -1416,8 +1416,8 @@
             </div>
 
             <!-- Experience & Engagement Type -->
-            <div class="grid grid-cols-2 gap-3">
-              <div class="space-y-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1 min-w-0">
                 <label class="block text-xs font-semibold text-slate-300">Experience</label>
                 <select id="sub-exp" class="w-full bg-[#0B0F19] text-white border border-[#26334D] rounded-lg px-3 py-2 text-xs font-medium focus:border-[#38BDF8] outline-none">
                   <option value="1-2 yrs">1-2 Years (Junior)</option>
@@ -1426,7 +1426,7 @@
                   <option value="10+ yrs">10+ Years (Lead/Staff)</option>
                 </select>
               </div>
-              <div class="space-y-1">
+              <div class="space-y-1 min-w-0">
                 <label class="block text-xs font-semibold text-slate-300">Engagement</label>
                 <select id="sub-contract-type" class="w-full bg-[#0B0F19] text-white border border-[#26334D] rounded-lg px-3 py-2 text-xs font-medium focus:border-[#38BDF8] outline-none">
                   <option value="B2B Contractor">B2B Contractor</option>
@@ -1436,14 +1436,14 @@
             </div>
 
             <!-- Home Country & Employer Country -->
-            <div class="grid grid-cols-2 gap-3">
-              <div class="space-y-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1 min-w-0">
                 <label class="block text-xs font-semibold text-slate-300">Your Country</label>
                 <select id="sub-home-country" required class="w-full bg-[#0B0F19] text-white border border-[#26334D] rounded-lg px-3 py-2 text-xs font-medium focus:border-[#38BDF8] outline-none">
-                  <!-- Populated dynamically via JS to match all 25 hubs -->
+                  <option value="in_blr_del" selected>India 🇮🇳</option>
                 </select>
               </div>
-              <div class="space-y-1">
+              <div class="space-y-1 min-w-0">
                 <label class="block text-xs font-semibold text-slate-300">Employer Hub</label>
                 <select id="sub-employer-country" required class="w-full bg-[#0B0F19] text-white border border-[#26334D] rounded-lg px-3 py-2 text-xs font-medium focus:border-[#38BDF8] outline-none">
                   <option value="United States">United States 🇺🇸</option>
@@ -2487,7 +2487,7 @@
   </nav>
 
   <!-- Scripts with Cache Buster -->
-  <script src="data.js?v=20261101_v7"></script>
-  <script src="app.js?v=20261101_v7"></script>
+  <script src="data.js?v=20261211_v8"></script>
+  <script src="app.js?v=20261211_v8"></script>
 </body>
 </html>

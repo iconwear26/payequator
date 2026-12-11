@@ -663,7 +663,7 @@ const PPP_DATA = {
     {
       id: 'us_in',
       name: 'United States ➔ India',
-      homeId: 'india',
+      homeId: 'in_blr_del',
       targetId: 'us_nyc_sf',
       homeFlag: '🇮🇳',
       targetFlag: '🇺🇸',
@@ -677,7 +677,7 @@ const PPP_DATA = {
     {
       id: 'uk_pl',
       name: 'United Kingdom ➔ Poland',
-      homeId: 'poland',
+      homeId: 'pl_waw_krk',
       targetId: 'uk_lon',
       homeFlag: '🇵🇱',
       targetFlag: '🇬🇧',
@@ -691,7 +691,7 @@ const PPP_DATA = {
     {
       id: 'us_ph',
       name: 'United States ➔ Philippines',
-      homeId: 'philippines',
+      homeId: 'ph_mnl',
       targetId: 'us_nyc_sf',
       homeFlag: '🇵🇭',
       targetFlag: '🇺🇸',
@@ -705,7 +705,7 @@ const PPP_DATA = {
     {
       id: 'de_br',
       name: 'Germany ➔ Brazil',
-      homeId: 'brazil',
+      homeId: 'br_sp_rio',
       targetId: 'de_ber_muc',
       homeFlag: '🇧🇷',
       targetFlag: '🇩🇪',
@@ -719,7 +719,7 @@ const PPP_DATA = {
     {
       id: 'us_pk',
       name: 'United States ➔ Pakistan',
-      homeId: 'pakistan',
+      homeId: 'pk_khi_lhr',
       targetId: 'us_nyc_sf',
       homeFlag: '🇵🇰',
       targetFlag: '🇺🇸',
@@ -733,7 +733,7 @@ const PPP_DATA = {
     {
       id: 'us_mx',
       name: 'United States ➔ Mexico',
-      homeId: 'mexico',
+      homeId: 'mx_cdmx',
       targetId: 'us_nyc_sf',
       homeFlag: '🇲🇽',
       targetFlag: '🇺🇸',
@@ -747,7 +747,7 @@ const PPP_DATA = {
     {
       id: 'nl_es',
       name: 'Netherlands ➔ Spain',
-      homeId: 'spain',
+      homeId: 'es_mad_bcn',
       targetId: 'nl_ams',
       homeFlag: '🇪🇸',
       targetFlag: '🇳🇱',
@@ -761,7 +761,7 @@ const PPP_DATA = {
     {
       id: 'au_vn',
       name: 'Australia ➔ Vietnam',
-      homeId: 'vietnam',
+      homeId: 'vn_sgn_han',
       targetId: 'au_syd_mel',
       homeFlag: '🇻🇳',
       targetFlag: '🇦🇺',
@@ -868,6 +868,10 @@ const PPP_DATA = {
     }
   }
 };
+
+if (typeof window !== 'undefined') {
+  window.PPP_DATA = PPP_DATA;
+}
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = PPP_DATA;
