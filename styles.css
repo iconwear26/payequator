@@ -264,7 +264,7 @@ html.light-mode #share-twitter-btn * {
 }
 
 /* Scorecard Standard Range Badge in Light Mode */
-html.light-mode #sc-percentile-badge {
+html.light-mode #sc-percentile-badge.bg-slate-800 {
   background-color: #F1F5F9 !important;
   color: #334155 !important;
   border-color: #CBD5E1 !important;
@@ -507,15 +507,25 @@ html.light-mode button.bg-gradient-to-r,
 html.light-mode button.bg-gradient-to-r *,
 html.light-mode a.bg-gradient-to-r,
 html.light-mode a.bg-gradient-to-r *,
-html.light-mode #download-brief-pdf-btn,
-html.light-mode #download-brief-pdf-btn *,
 html.light-mode #calculate-btn,
 html.light-mode #calculate-btn *,
-html.light-mode #quick-share-btn,
-html.light-mode #quick-share-btn span,
 html.light-mode .btn-primary,
 html.light-mode .btn-primary * {
   color: #FFFFFF !important;
+}
+
+html.light-mode #quick-share-btn {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+
+html.light-mode #quick-share-btn:hover {
+  background-color: #E2E8F0 !important;
+}
+
+html.light-mode #quick-share-btn span {
+  color: #0F172A !important;
 }
 
 html.light-mode .text-slate-100,
@@ -573,23 +583,81 @@ html.light-mode [class*="bg-[#38BDF8]/30"] {
 }
 
 html.light-mode .text-emerald-400,
-html.light-mode [class*="text-emerald-400"] {
+html.light-mode .text-emerald-300,
+html.light-mode [class*="text-emerald-400"],
+html.light-mode [class*="text-emerald-300"] {
   color: var(--accent-emerald) !important;
 }
 
+html.light-mode .text-sky-400,
+html.light-mode .text-sky-300,
+html.light-mode [class*="text-sky-400"],
+html.light-mode [class*="text-sky-300"] {
+  color: var(--accent-sky) !important;
+}
+
 html.light-mode .text-amber-400,
-html.light-mode [class*="text-amber-400"] {
+html.light-mode .text-amber-300,
+html.light-mode [class*="text-amber-400"],
+html.light-mode [class*="text-amber-300"] {
   color: var(--accent-amber) !important;
 }
 
 html.light-mode .text-purple-400,
-html.light-mode [class*="text-purple-400"] {
+html.light-mode .text-purple-300,
+html.light-mode [class*="text-purple-400"],
+html.light-mode [class*="text-purple-300"] {
   color: var(--accent-purple) !important;
 }
 
 html.light-mode .text-rose-400,
-html.light-mode [class*="text-rose-400"] {
+html.light-mode .text-rose-300,
+html.light-mode [class*="text-rose-400"],
+html.light-mode [class*="text-rose-300"] {
   color: var(--accent-rose) !important;
+}
+
+/* Global Calculator Suite Tabs */
+.calc-suite-tab {
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.calc-suite-tab:hover {
+  color: var(--text-primary);
+  background: rgba(29, 42, 66, 0.55);
+}
+
+.calc-suite-tab.active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(56, 189, 248, 0.16));
+  color: #FFFFFF;
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+html.light-mode .calc-suite-tab {
+  color: #475569 !important;
+}
+
+html.light-mode .calc-suite-tab:hover {
+  color: #0F172A !important;
+  background: #E2E8F0 !important;
+}
+
+html.light-mode .calc-suite-tab.active {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #0284C7 !important;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.15) !important;
+}
+
+/* Preserve Standard Range Badge Light Mode Contrast Only */
+html.light-mode #sc-percentile-badge.bg-slate-800 {
+  background-color: #F1F5F9 !important;
+  color: #334155 !important;
+  border-color: #CBD5E1 !important;
 }
 
 /* Background classes mapped in Light Mode */
@@ -669,6 +737,8 @@ html.light-mode #community-feed-list > div {
   #equalizer,
   #city-swap,
   #tax-estimator,
+  #global-calculators-suite,
+  #community-feed,
   #editorial-guide,
   #results-dashboard,
   #scorecard-section {

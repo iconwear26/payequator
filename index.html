@@ -111,7 +111,7 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 
   <!-- Custom Stylesheet with Cache Buster -->
-  <link rel="stylesheet" href="styles.css?v=20261211_v8">
+  <link rel="stylesheet" href="styles.css?v=20261211_v9">
 
   <!-- Critical Theme & High-Contrast Typography Styles (Zero-Cache Guarantee) -->
   <style id="theme-critical-styles">
@@ -150,11 +150,20 @@
     html.light-mode button.bg-gradient-to-r *,
     html.light-mode a.bg-gradient-to-r,
     html.light-mode a.bg-gradient-to-r *,
-    html.light-mode #quick-share-btn,
-    html.light-mode #quick-share-btn span,
     html.light-mode .btn-primary,
     html.light-mode .btn-primary * {
       color: #FFFFFF !important;
+    }
+    html.light-mode #quick-share-btn {
+      background-color: #F1F5F9 !important;
+      color: #0F172A !important;
+      border-color: #CBD5E1 !important;
+    }
+    html.light-mode #quick-share-btn:hover {
+      background-color: #E2E8F0 !important;
+    }
+    html.light-mode #quick-share-btn span {
+      color: #0F172A !important;
     }
     /* Compensation Brief PDF Button in Light Mode */
     html.light-mode #download-brief-pdf-btn {
@@ -186,7 +195,7 @@
       color: #FFFFFF !important;
     }
     /* Scorecard Standard Range Badge in Light Mode */
-    html.light-mode #sc-percentile-badge {
+    html.light-mode #sc-percentile-badge.bg-slate-800 {
       background-color: #F1F5F9 !important;
       color: #334155 !important;
       border-color: #CBD5E1 !important;
@@ -231,16 +240,32 @@
       color: #0284C7 !important;
     }
     html.light-mode .text-emerald-400,
-    html.light-mode [class*="text-emerald-400"] {
+    html.light-mode .text-emerald-300,
+    html.light-mode [class*="text-emerald-400"],
+    html.light-mode [class*="text-emerald-300"] {
       color: #047857 !important;
+    }
+    html.light-mode .text-sky-400,
+    html.light-mode .text-sky-300,
+    html.light-mode [class*="text-sky-400"],
+    html.light-mode [class*="text-sky-300"] {
+      color: #0284C7 !important;
     }
     html.light-mode .text-amber-400,
     html.light-mode [class*="text-amber-400"] {
       color: #B45309 !important;
     }
     html.light-mode .text-purple-400,
-    html.light-mode [class*="text-purple-400"] {
+    html.light-mode .text-purple-300,
+    html.light-mode [class*="text-purple-400"],
+    html.light-mode [class*="text-purple-300"] {
       color: #6D28D9 !important;
+    }
+    html.light-mode .text-rose-400,
+    html.light-mode .text-rose-300,
+    html.light-mode [class*="text-rose-400"],
+    html.light-mode [class*="text-rose-300"] {
+      color: #BE123C !important;
     }
     html.light-mode .bg-\[\#0B0F19\],
     html.light-mode [class*="bg-[#0B0F19]"],
@@ -356,49 +381,52 @@
 
   <!-- 1. NAVIGATION BAR (MODERN FINTECH SLEEK HEADER) -->
   <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#0B0F19]/90 border-b border-[#26334D]/80 transition-all duration-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 h-16 sm:h-[70px] flex items-center justify-between gap-2 sm:gap-3">
       
       <!-- Brand Logo -->
-      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-[#161F30] to-[#1D2A42] border border-[#26334D] flex items-center justify-center shadow-lg group-hover:border-[#A3E635]/60 transition-colors">
-          <i class="fa-solid fa-scale-balanced text-[#A3E635] text-base sm:text-lg group-hover:scale-110 transition-transform"></i>
+      <a href="#" class="flex items-center gap-2 sm:gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#161F30] to-[#1D2A42] border border-[#26334D] flex items-center justify-center shadow-lg group-hover:border-[#A3E635]/60 transition-colors">
+          <i class="fa-solid fa-scale-balanced text-[#A3E635] text-base group-hover:scale-110 transition-transform"></i>
         </div>
         <div class="flex flex-col">
-          <div class="flex items-center gap-1.5 sm:gap-2">
+          <div class="flex items-center gap-1.5">
             <span class="font-extrabold text-base sm:text-lg tracking-tight text-white group-hover:text-[#A3E635] transition-colors">PayEquator</span>
             <span class="px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-mono font-bold bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/30">GLOBAL</span>
             <span class="pulse-indicator ml-0.5" title="Live PPP Index Active"></span>
           </div>
-          <span class="text-[10px] sm:text-[11px] text-slate-400 font-medium hidden sm:inline leading-none">Purchasing Power Parity Intelligence</span>
+          <span class="text-[10px] text-slate-400 font-medium hidden xl:inline leading-none">Purchasing Power Parity Intelligence</span>
         </div>
       </a>
 
-      <!-- Quick Nav Links (Clean Single-Line with Whitespace-Nowrap) -->
-      <nav class="hidden lg:flex items-center gap-1 bg-[#161F30]/85 p-1 rounded-xl border border-[#26334D] shadow-sm">
-        <a href="#equalizer" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap">
-          <i class="fa-solid fa-sliders text-[#A3E635] text-[11px]"></i> Equalizer
+      <!-- Quick Nav Links (Clean Single-Line Fitting 1024px+ Viewports) -->
+      <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-[#161F30]/85 p-1 rounded-xl border border-[#26334D] shadow-sm min-w-0">
+        <a href="#equalizer" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-sliders text-[#A3E635] text-[10px]"></i> Equalizer
         </a>
-        <a href="#city-swap" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap">
-          <i class="fa-solid fa-arrows-split-up-and-left text-[#38BDF8] text-[11px]"></i> City Swap
+        <a href="#city-swap" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-arrows-split-up-and-left text-[#38BDF8] text-[10px]"></i> City Swap
         </a>
-        <a href="#tax-estimator" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap">
-          <i class="fa-solid fa-receipt text-emerald-400 text-[11px]"></i> Tax Estimator
+        <a href="#tax-estimator" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-receipt text-emerald-400 text-[10px]"></i> Tax
         </a>
-        <a href="#community-feed" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap">
-          <i class="fa-solid fa-users text-purple-400 text-[11px]"></i> Live Salaries
+        <a href="#global-calculators-suite" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-toolbox text-amber-400 text-[10px]"></i> Calculators
         </a>
-        <a href="#editorial-guide" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap">
-          <i class="fa-solid fa-graduation-cap text-[#A3E635] text-[11px]"></i> Guide & FAQs
+        <a href="#community-feed" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-users text-purple-400 text-[10px]"></i> Salaries
         </a>
-        <button id="open-methodology-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
-          <i class="fa-solid fa-book-bookmark text-amber-400 text-[11px]"></i> Methodology
+        <a href="#editorial-guide" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-graduation-cap text-[#A3E635] text-[10px]"></i> Guide
+        </a>
+        <button id="open-methodology-btn" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+          <i class="fa-solid fa-book-bookmark text-amber-400 text-[10px]"></i> Methodology
         </button>
       </nav>
 
       <!-- Right Action Area (Benchmark Pill & 1-Click Export Card) -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <!-- Benchmark status pill (Visible on xl+ screens to prevent cramping) -->
-        <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#161F30] border border-[#26334D] text-xs font-mono whitespace-nowrap">
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Benchmark status pill (Visible only on 2xl+ screens so 1280px laptop header never overflows) -->
+        <div class="hidden 2xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#161F30] border border-[#26334D] text-xs font-mono whitespace-nowrap">
           <span class="text-slate-400">Benchmark:</span>
           <span class="text-[#38BDF8] font-bold flex items-center gap-1.5">
             <img src="https://flagcdn.com/16x12/us.png" class="w-4 h-3 rounded-sm object-cover inline-block" alt="US">
@@ -435,6 +463,9 @@
       </a>
       <a href="#tax-estimator" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-[#1D2A42] flex items-center gap-2">
         <i class="fa-solid fa-receipt text-emerald-400"></i> Tax Net Estimator
+      </a>
+      <a href="#global-calculators-suite" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-[#1D2A42] flex items-center gap-2">
+        <i class="fa-solid fa-toolbox text-amber-400"></i> India & Global Calculator Suite
       </a>
       <a href="#community-feed" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-[#1D2A42] flex items-center gap-2">
         <i class="fa-solid fa-users text-purple-400"></i> Live Community Salaries
@@ -1342,6 +1373,240 @@
           <!-- Dynamic Output Card -->
           <div id="treaty-output-card" class="bg-gradient-to-br from-[#161F30] to-[#1D2A42] p-5 rounded-xl border border-[#38BDF8]/40 space-y-4">
             <!-- Populated via JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4B. INDIA & GLOBAL MULTI-CALCULATOR SUITE (RELOCATE VS REMOTE, HOURLY RATE, FX SAVER) -->
+    <section id="global-calculators-suite" class="pt-8 border-t border-[#26334D] space-y-6">
+      <div class="glass-panel p-4 sm:p-8 space-y-6 border-t border-amber-400/40 min-w-0">
+
+        <!-- Section Header + Tab Switcher -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#26334D] pb-5">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-xs font-bold text-amber-400 mb-2">
+              <i class="fa-solid fa-toolbox"></i> India &amp; Out-of-Country Suite
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Global &amp; India Compensation Calculators</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
+              Compare staying remote in India or your home country vs relocating abroad, calculate exact freelance hourly/retainer rates, and track hidden international bank FX losses.
+            </p>
+          </div>
+
+          <!-- 3-Tab Switcher (Stacks cleanly on mobile, inline on desktop) -->
+          <div id="calc-suite-tabs" class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 bg-[#0B0F19] p-1.5 rounded-xl border border-[#26334D] w-full lg:w-auto shrink-0">
+            <button type="button" data-calc-tab="relocate" class="calc-suite-tab active px-3 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-plane-departure text-[#38BDF8]"></i>
+              <span>Relocate vs Remote</span>
+            </button>
+            <button type="button" data-calc-tab="hourly" class="calc-suite-tab px-3 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-stopwatch text-[#A3E635]"></i>
+              <span>Hourly &amp; Retainer</span>
+            </button>
+            <button type="button" data-calc-tab="fx" class="calc-suite-tab px-3 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-money-bill-transfer text-emerald-400"></i>
+              <span>FX &amp; Remittance Saver</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: RELOCATE ABROAD VS WORK REMOTE FROM HOME -->
+        <div id="calc-panel-relocate" class="calc-suite-panel space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-[#0B0F19]/80 p-4 rounded-xl border border-[#26334D]">
+            <div class="space-y-1.5 min-w-0">
+              <label for="reloc-home-country" class="block text-xs font-semibold text-slate-300">Home Base (India / Local)</label>
+              <select id="reloc-home-country" class="w-full bg-[#161F30] text-white border border-[#26334D] rounded-lg px-3 py-2 text-xs font-bold outline-none focus:border-[#38BDF8] cursor-pointer">
+                <option value="in_blr_del" selected>India 🇮🇳</option>
+              </select>
+            </div>
+            <div class="space-y-1.5 min-w-0">
+              <label for="reloc-remote-usd" class="block text-xs font-semibold text-slate-300">Remote Offer at Home (Annual USD)</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[#A3E635] font-mono text-xs font-bold">$</span>
+                <input type="number" id="reloc-remote-usd" value="60000" min="5000" max="1000000" step="1000" class="w-full bg-[#161F30] text-white border border-[#26334D] rounded-lg pl-7 pr-3 py-2 text-xs font-mono font-bold outline-none focus:border-[#A3E635]">
+              </div>
+            </div>
+            <div class="space-y-1.5 min-w-0">
+              <label for="reloc-abroad-country" class="block text-xs font-semibold text-slate-300">Abroad Relocation Hub</label>
+              <select id="reloc-abroad-country" class="w-full bg-[#161F30] text-white border border-[#26334D] rounded-lg px-3 py-2 text-xs font-bold outline-none focus:border-[#38BDF8] cursor-pointer">
+                <option value="us_nyc_sf" selected>United States 🇺🇸</option>
+              </select>
+            </div>
+            <div class="space-y-1.5 min-w-0">
+              <label for="reloc-abroad-usd" class="block text-xs font-semibold text-slate-300">Abroad On-Site Offer (Annual USD Eq.)</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[#38BDF8] font-mono text-xs font-bold">$</span>
+                <input type="number" id="reloc-abroad-usd" value="135000" min="10000" max="1500000" step="1000" class="w-full bg-[#161F30] text-white border border-[#26334D] rounded-lg pl-7 pr-3 py-2 text-xs font-mono font-bold outline-none focus:border-[#38BDF8]">
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Option A: Stay Remote at Home -->
+            <div class="p-4 sm:p-5 rounded-xl bg-[#0B0F19]/80 border border-emerald-500/40 space-y-3 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 font-mono">Option A: Remote From Home</span>
+                <span id="reloc-home-tax-pill" class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">15% Tax</span>
+              </div>
+              <div>
+                <div id="reloc-home-savings" class="text-xl sm:text-2xl font-black font-mono text-white">$38,328 / yr</div>
+                <div id="reloc-home-savings-local" class="text-xs font-mono text-[#A3E635] font-semibold mt-0.5">~₹3,194,000 Annual Net Savings</div>
+              </div>
+              <div class="pt-2.5 border-t border-[#26334D]/60 text-[11px] space-y-1 text-slate-400 font-mono">
+                <div class="flex justify-between"><span>After-Tax Net:</span><span id="reloc-home-net" class="text-slate-200 font-semibold">$51,000</span></div>
+                <div class="flex justify-between"><span>Est. Living Cost:</span><span id="reloc-home-col" class="text-rose-400 font-semibold">-$12,672</span></div>
+              </div>
+            </div>
+
+            <!-- Option B: Relocate Abroad -->
+            <div class="p-4 sm:p-5 rounded-xl bg-[#0B0F19]/80 border border-[#38BDF8]/40 space-y-3 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#38BDF8] font-mono">Option B: Relocate On-Site</span>
+                <span id="reloc-abroad-tax-pill" class="px-2 py-0.5 rounded text-[10px] font-mono bg-[#38BDF8]/15 text-[#38BDF8] border border-[#38BDF8]/30">32.5% Tax</span>
+              </div>
+              <div>
+                <div id="reloc-abroad-savings" class="text-xl sm:text-2xl font-black font-mono text-white">$43,125 / yr</div>
+                <div id="reloc-abroad-savings-local" class="text-xs font-mono text-[#38BDF8] font-semibold mt-0.5">~$43,125 Target Currency</div>
+              </div>
+              <div class="pt-2.5 border-t border-[#26334D]/60 text-[11px] space-y-1 text-slate-400 font-mono">
+                <div class="flex justify-between"><span>After-Tax Net:</span><span id="reloc-abroad-net" class="text-slate-200 font-semibold">$91,125</span></div>
+                <div class="flex justify-between"><span>Est. Living Cost:</span><span id="reloc-abroad-col" class="text-rose-400 font-semibold">-$48,000</span></div>
+              </div>
+            </div>
+
+            <!-- Wealth Arbitrage Verdict -->
+            <div class="p-4 sm:p-5 rounded-xl bg-gradient-to-br from-[#161F30] to-[#1D2A42] border border-[#A3E635]/40 flex flex-col justify-between space-y-3 min-w-0">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#A3E635] font-mono block">True Savings Verdict</span>
+                <div id="reloc-verdict-title" class="text-base sm:text-lg font-extrabold text-white mt-1 leading-snug">Relocating Saves +$4,797/yr</div>
+              </div>
+              <p id="reloc-verdict-desc" class="text-xs text-slate-300 leading-relaxed">
+                Comparison accounts for contractor/employee tax slabs and World Bank ICP living expenses in both hubs.
+              </p>
+              <div id="reloc-break-even-pill" class="px-3 py-1.5 rounded-lg bg-[#0B0F19]/90 border border-[#26334D] text-[11px] font-mono text-slate-300">
+                Break-even Remote Offer: <strong class="text-[#A3E635]">$65,644/yr</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: GLOBAL & INDIA FREELANCE HOURLY / RETAINER RATE CALCULATOR -->
+        <div id="calc-panel-hourly" class="calc-suite-panel hidden space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-[#0B0F19]/80 p-4 rounded-xl border border-[#26334D]">
+            <div class="space-y-1.5 min-w-0">
+              <label for="hourly-country" class="block text-xs font-semibold text-slate-300">Tax Residency (India / Global)</label>
+              <select id="hourly-country" class="w-full bg-[#161F30] text-white border border-[#26334D] rounded-lg px-3 py-2 text-xs font-bold outline-none focus:border-[#38BDF8] cursor-pointer">
+                <option value="in_blr_del" selected>India 🇮🇳</option>
+              </select>
+            </div>
+            <div class="space-y-1.5 min-w-0">
+              <label for="hourly-target-net-usd" class="block text-xs font-semibold text-slate-300">Desired Monthly In-Hand (USD Eq.)</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-[#A3E635] font-mono text-xs font-bold">$</span>
+                <input type="number" id="hourly-target-net-usd" value="4000" min="500" max="50000" step="100" class="w-full bg-[#161F30] text-white border border-[#26334D] rounded-lg pl-7 pr-3 py-2 text-xs font-mono font-bold outline-none focus:border-[#A3E635]">
+              </div>
+            </div>
+            <div class="space-y-1.5 min-w-0">
+              <label for="hourly-billable-hrs" class="block text-xs font-semibold text-slate-300">Billable Hours / Week</label>
+              <input type="number" id="hourly-billable-hrs" value="35" min="5" max="70" step="1" class="w-full bg-[#161F30] text-white border border-[#26334D] rounded-lg px-3 py-2 text-xs font-mono font-bold outline-none focus:border-[#38BDF8]">
+            </div>
+            <div class="space-y-1.5 min-w-0">
+              <label for="hourly-buffer-pct" class="block text-xs font-semibold text-slate-300">PTO, Health &amp; Tools Buffer (%)</label>
+              <input type="number" id="hourly-buffer-pct" value="12" min="0" max="45" step="1" class="w-full bg-[#161F30] text-white border border-[#26334D] rounded-lg px-3 py-2 text-xs font-mono font-bold outline-none focus:border-[#38BDF8]">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="p-4 sm:p-5 rounded-xl bg-gradient-to-br from-[#161F30] to-[#1D2A42] border border-[#A3E635]/40 space-y-2 min-w-0">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#A3E635] font-mono">Recommended Hourly Rate</span>
+              <div id="hourly-rate-usd" class="text-2xl sm:text-3xl font-black font-mono text-white">$40.20 / hr</div>
+              <div id="hourly-rate-local" class="text-xs font-mono text-[#38BDF8] font-semibold">~₹3,350 / hr local value</div>
+              <p class="text-[11px] text-slate-400 pt-1">Covers local contractor tax slab + PTO/benefit buffer.</p>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-xl bg-[#0B0F19]/80 border border-[#26334D] space-y-2 min-w-0">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#38BDF8] font-mono">Day Rate &amp; Monthly Retainer</span>
+              <div class="flex items-baseline justify-between pt-1">
+                <span class="text-xs text-slate-400">8h Day Rate:</span>
+                <span id="hourly-day-rate" class="text-lg font-extrabold font-mono text-white">$322 / day</span>
+              </div>
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs text-slate-400">Monthly Invoice:</span>
+                <span id="hourly-monthly-invoice" class="text-lg font-extrabold font-mono text-emerald-400">$5,360 / mo</span>
+              </div>
+              <div id="hourly-monthly-local" class="text-[11px] text-slate-400 font-mono text-right">~₹446,667 / mo gross</div>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-xl bg-[#0B0F19]/80 border border-[#26334D] space-y-2 min-w-0">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400 font-mono">Compliance &amp; Tax Reserve</span>
+              <div class="text-xs space-y-1.5 pt-1 font-mono">
+                <div class="flex justify-between"><span class="text-slate-400">Annual Gross Billing:</span><span id="hourly-annual-gross" class="text-white font-bold">$64,320</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Contractor Tax Reserve:</span><span id="hourly-tax-reserve" class="text-rose-400 font-semibold">-$9,648 (15%)</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Export GST / VAT:</span><span class="text-emerald-400 font-semibold">0% (LUT / Reverse)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: INTERNATIONAL REMITTANCE & FOREX FEE SAVER -->
+        <div id="calc-panel-fx" class="calc-suite-panel hidden space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-[#0B0F19]/80 p-4 rounded-xl border border-[#26334D]">
+            <div class="space-y-1.5 min-w-0">
+              <label for="fx-country" class="block text-xs font-semibold text-slate-300">Receiving Country (India / Global)</label>
+              <select id="fx-country" class="w-full bg-[#161F30] text-white border border-[#26334D] rounded-lg px-3 py-2 text-xs font-bold outline-none focus:border-[#38BDF8] cursor-pointer">
+                <option value="in_blr_del" selected>India 🇮🇳 (INR)</option>
+              </select>
+            </div>
+            <div class="space-y-1.5 min-w-0">
+              <label for="fx-invoice-curr" class="block text-xs font-semibold text-slate-300">Client Invoice Currency</label>
+              <select id="fx-invoice-curr" class="w-full bg-[#161F30] text-white border border-[#26334D] rounded-lg px-3 py-2 text-xs font-bold outline-none focus:border-[#38BDF8] cursor-pointer">
+                <option value="USD" selected>USD ($) - US Dollar</option>
+                <option value="GBP">GBP (£) - British Pound</option>
+                <option value="EUR">EUR (€) - Euro</option>
+                <option value="AED">AED - UAE Dirham</option>
+                <option value="AUD">AUD (A$) - Australian Dollar</option>
+                <option value="CAD">CAD (CA$) - Canadian Dollar</option>
+                <option value="SGD">SGD (S$) - Singapore Dollar</option>
+              </select>
+            </div>
+            <div class="space-y-1.5 min-w-0">
+              <label for="fx-monthly-amount" class="block text-xs font-semibold text-slate-300">Monthly Transfer Amount</label>
+              <input type="number" id="fx-monthly-amount" value="4000" min="100" max="200000" step="100" class="w-full bg-[#161F30] text-white border border-[#26334D] rounded-lg px-3 py-2 text-xs font-mono font-bold outline-none focus:border-[#A3E635]">
+            </div>
+            <div class="space-y-1.5 min-w-0">
+              <label for="fx-method" class="block text-xs font-semibold text-slate-300">Current Transfer Channel</label>
+              <select id="fx-method" class="w-full bg-[#161F30] text-white border border-[#26334D] rounded-lg px-3 py-2 text-xs font-bold outline-none focus:border-[#38BDF8] cursor-pointer">
+                <option value="bank" selected>Traditional Bank SWIFT (~3.0% FX + $25)</option>
+                <option value="paypal">Legacy Wallet / PayPal (~4.4% + 3% FX)</option>
+                <option value="wise">Mid-Market Fintech / Wise (~0.55%)</option>
+                <option value="zero">Zero-FX Flat Fee (e.g. $19-$29 flat)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="p-4 sm:p-5 rounded-xl bg-[#0B0F19]/80 border border-[#26334D] space-y-2 min-w-0">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 font-mono">Current Monthly Net Received</span>
+              <div id="fx-current-net" class="text-xl sm:text-2xl font-black font-mono text-white">₹321,300</div>
+              <div id="fx-midmarket-ref" class="text-xs font-mono text-[#38BDF8]">True Mid-Market Value: ₹333,333</div>
+              <p class="text-[11px] text-slate-400 pt-1">Includes intermediary SWIFT deduction &amp; hidden currency conversion markup.</p>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-xl bg-[#0B0F19]/80 border border-rose-500/40 space-y-2 min-w-0">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400 font-mono">Hidden Fee Lost Per Year</span>
+              <div id="fx-annual-loss-local" class="text-xl sm:text-2xl font-black font-mono text-rose-400">-₹144,396 / yr</div>
+              <div id="fx-annual-loss-usd" class="text-xs font-mono text-slate-300 font-semibold">~$1,733/yr lost to FX spreads</div>
+              <p id="fx-effective-drag" class="text-[11px] text-slate-400 pt-1">Effective transfer drag: 3.61% per invoice</p>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-xl bg-gradient-to-br from-[#161F30] to-[#1D2A42] border border-emerald-500/40 space-y-2 min-w-0">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 font-mono">Potential Yearly Savings</span>
+              <div id="fx-yearly-save-local" class="text-xl sm:text-2xl font-black font-mono text-[#A3E635]">+₹120,000 / yr</div>
+              <div id="fx-yearly-save-usd" class="text-xs font-mono text-emerald-400 font-semibold">+$1,440/yr extra in pocket</div>
+              <p class="text-[11px] text-slate-300 pt-1">By switching from high-spread channels to mid-market / flat-fee export accounts (with e-FIRC / SWIFT proof).</p>
+            </div>
           </div>
         </div>
 
@@ -2487,7 +2752,7 @@
   </nav>
 
   <!-- Scripts with Cache Buster -->
-  <script src="data.js?v=20261211_v8"></script>
-  <script src="app.js?v=20261211_v8"></script>
+  <script src="data.js?v=20261211_v9"></script>
+  <script src="app.js?v=20261211_v9"></script>
 </body>
 </html>

@@ -189,9 +189,11 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
+    const fragment = document.createDocumentFragment();
     filteredLocations.forEach(loc => {
       const isSelected = loc.id === selectedId;
       const item = document.createElement('div');
+      item.setAttribute('data-loc-id', loc.id);
       item.className = `p-2 rounded-lg cursor-pointer transition-colors flex items-center justify-between text-xs ${
         isSelected ? 'bg-[#38BDF8]/20 border border-[#38BDF8]/40 text-white' : 'hover:bg-[#1D2A42] text-slate-200'
       }`;
@@ -217,12 +219,9 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       `;
 
-      item.addEventListener('click', () => {
-        selectLocation(type, loc.id);
-      });
-
-      listContainer.appendChild(item);
+      fragment.appendChild(item);
     });
+    listContainer.appendChild(fragment);
   }
 
   function updateComboboxDisplay(type) {
@@ -315,13 +314,27 @@ document.addEventListener('DOMContentLoaded', () => {
     toggleCombobox('target');
   });
 
-  // Responsive Search Inputs
+  // Delegated single click listeners on combobox lists (prevents listener leaks)
+  homeComboboxList.addEventListener('click', (e) => {
+    const item = e.target.closest('[data-loc-id]');
+    if (item) selectLocation('home', item.getAttribute('data-loc-id'));
+  });
+
+  targetComboboxList.addEventListener('click', (e) => {
+    const item = e.target.closest('[data-loc-id]');
+    if (item) selectLocation('target', item.getAttribute('data-loc-id'));
+  });
+
+  // Debounced Responsive Search Inputs
+  const debouncedHomeSearch = debounce((val) => renderComboboxList('home', val), 80);
+  const debouncedTargetSearch = debounce((val) => renderComboboxList('target', val), 80);
+
   homeSearchInput.addEventListener('input', (e) => {
-    renderComboboxList('home', e.target.value);
+    debouncedHomeSearch(e.target.value);
   });
 
   targetSearchInput.addEventListener('input', (e) => {
-    renderComboboxList('target', e.target.value);
+    debouncedTargetSearch(e.target.value);
   });
 
   // Prevent popover close on input click
@@ -1030,18 +1043,18 @@ document.addEventListener('DOMContentLoaded', () => {
     calculate();
   });
 
-  // Tax Mode Toggles (Employee vs Contractor)
+  // Tax Mode Toggles (Employee vs Contractor - preserves responsive mobile full-width layout)
   taxModeEmp.addEventListener('click', () => {
     isContractor = false;
-    taxModeEmp.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1D2A42] text-white";
-    taxModeContractor.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white";
+    taxModeEmp.className = "w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold bg-[#1D2A42] text-white text-center cursor-pointer transition-colors whitespace-nowrap";
+    taxModeContractor.className = "w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white text-center cursor-pointer transition-colors whitespace-nowrap";
     calculate();
   });
 
   taxModeContractor.addEventListener('click', () => {
     isContractor = true;
-    taxModeContractor.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1D2A42] text-[#A3E635]";
-    taxModeEmp.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white";
+    taxModeContractor.className = "w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold bg-[#1D2A42] text-[#A3E635] text-center cursor-pointer transition-colors whitespace-nowrap";
+    taxModeEmp.className = "w-full sm:w-auto px-3 py-2 sm:py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white text-center cursor-pointer transition-colors whitespace-nowrap";
     calculate();
   });
 
@@ -2055,54 +2068,57 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       `;
     }).join('');
+  }
 
-    // Attach click listeners to cards
-    corridorsGrid.querySelectorAll('.corridor-card').forEach(card => {
-      card.addEventListener('click', () => {
-        const cid = card.getAttribute('data-corridor-id');
-        const c = PPP_DATA.corridors.find(item => item.id === cid);
-        if (!c) return;
+  // Delegated single click listener on Popular Corridors Grid
+  if (corridorsGrid) {
+    corridorsGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.corridor-card');
+      if (!card) return;
 
-        currentHomeId = c.homeId;
-        currentTargetId = c.targetId;
-        currencySelect.value = c.currency;
-        salaryInput.value = formatNumber(c.defaultSalary);
-        updateComboboxDisplay('home');
-        updateComboboxDisplay('target');
-        calculate();
+      const cid = card.getAttribute('data-corridor-id');
+      const c = PPP_DATA.corridors.find(item => item.id === cid);
+      if (!c) return;
 
-        // Sync treaty residence select
-        if (treatyResidenceSelect) {
-          treatyResidenceSelect.value = c.homeId;
-          updateTreatyCheatSheet();
-        }
+      currentHomeId = c.homeId;
+      currentTargetId = c.targetId;
+      currencySelect.value = c.currency;
+      salaryInput.value = formatNumber(c.defaultSalary);
+      updateComboboxDisplay('home');
+      updateComboboxDisplay('target');
+      calculate();
 
-        // Update URL query params
-        const url = new URL(window.location.origin + window.location.pathname);
-        url.searchParams.set('salary', c.defaultSalary);
-        url.searchParams.set('curr', c.currency);
-        url.searchParams.set('home', c.homeId);
-        url.searchParams.set('target', c.targetId);
-        url.searchParams.set('role', roleSelect.value);
-        window.history.pushState({}, '', url.toString());
+      // Sync treaty residence select
+      if (treatyResidenceSelect) {
+        treatyResidenceSelect.value = c.homeId;
+        updateTreatyCheatSheet();
+      }
 
-        if (window.confetti) {
-          window.confetti({
-            particleCount: 40,
-            spread: 60,
-            origin: { y: 0.5 },
-            colors: ['#38BDF8', '#A3E635', '#10B981']
-          });
-        }
+      // Update URL query params
+      const url = new URL(window.location.origin + window.location.pathname);
+      url.searchParams.set('salary', c.defaultSalary);
+      url.searchParams.set('curr', c.currency);
+      url.searchParams.set('home', c.homeId);
+      url.searchParams.set('target', c.targetId);
+      url.searchParams.set('role', roleSelect.value);
+      window.history.pushState({}, '', url.toString());
 
-        showToast(`Loaded ${c.name} corridor benchmarks!`);
+      if (window.confetti) {
+        window.confetti({
+          particleCount: 40,
+          spread: 60,
+          origin: { y: 0.5 },
+          colors: ['#38BDF8', '#A3E635', '#10B981']
+        });
+      }
 
-        // Smooth scroll to results
-        const resultsEl = document.getElementById('results-dashboard');
-        if (resultsEl) {
-          resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
+      showToast(`Loaded ${c.name} corridor benchmarks!`);
+
+      // Smooth scroll to results
+      const resultsEl = document.getElementById('results-dashboard');
+      if (resultsEl) {
+        resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   }
 
@@ -2271,6 +2287,245 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // --- 17. India & Global Multi-Calculator Suite (Relocate vs Remote, Hourly Rate, FX Saver) ---
+  function initGlobalCalculatorSuite() {
+    if (typeof PPP_DATA === 'undefined' || !Array.isArray(PPP_DATA.locations)) return;
+
+    const tabsContainer = document.getElementById('calc-suite-tabs');
+    const panels = {
+      relocate: document.getElementById('calc-panel-relocate'),
+      hourly: document.getElementById('calc-panel-hourly'),
+      fx: document.getElementById('calc-panel-fx')
+    };
+
+    if (tabsContainer) {
+      tabsContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-calc-tab]');
+        if (!btn) return;
+        const tabKey = btn.getAttribute('data-calc-tab');
+
+        tabsContainer.querySelectorAll('.calc-suite-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        Object.keys(panels).forEach(k => {
+          if (panels[k]) panels[k].classList.toggle('hidden', k !== tabKey);
+        });
+      });
+    }
+
+    // Populate country selectors for all 3 suite calculators
+    const relocHomeSelect = document.getElementById('reloc-home-country');
+    const relocAbroadSelect = document.getElementById('reloc-abroad-country');
+    const hourlyCountrySelect = document.getElementById('hourly-country');
+    const fxCountrySelect = document.getElementById('fx-country');
+
+    const populateCountryDropdown = (el, defaultId, includeCurr = false) => {
+      if (!el) return;
+      el.innerHTML = PPP_DATA.locations.map(loc => {
+        const selected = loc.id === defaultId ? 'selected' : '';
+        const label = includeCurr ? `${loc.country} ${loc.flag} (${loc.currency})` : `${loc.country} ${loc.flag}`;
+        return `<option value="${loc.id}" ${selected}>${label}</option>`;
+      }).join('');
+      el.value = defaultId;
+    };
+
+    populateCountryDropdown(relocHomeSelect, 'in_blr_del', false);
+    populateCountryDropdown(relocAbroadSelect, 'us_nyc_sf', false);
+    populateCountryDropdown(hourlyCountrySelect, 'in_blr_del', false);
+    populateCountryDropdown(fxCountrySelect, 'in_blr_del', true);
+
+    const BASE_US_LIVING_USD = 48000; // Baseline comfortable annual single-tech-worker living cost in NYC/SF
+
+    // Tab 1: Relocate vs Remote
+    const relocRemoteUsd = document.getElementById('reloc-remote-usd');
+    const relocAbroadUsd = document.getElementById('reloc-abroad-usd');
+
+    function calcRelocateVsRemote() {
+      if (!relocHomeSelect || !relocAbroadSelect || !relocRemoteUsd || !relocAbroadUsd) return;
+      const homeLoc = resolveLocation(relocHomeSelect.value) || PPP_DATA.locations[2];
+      const abroadLoc = resolveLocation(relocAbroadSelect.value) || PPP_DATA.locations[0];
+
+      const remoteGross = Math.max(0, parseFloat(relocRemoteUsd.value) || 0);
+      const abroadGross = Math.max(0, parseFloat(relocAbroadUsd.value) || 0);
+
+      const homeTaxRate = homeLoc.contractorTaxRate;
+      const abroadTaxRate = abroadLoc.employeeTaxRate;
+
+      const homeNetUsd = remoteGross * (1 - homeTaxRate / 100);
+      const abroadNetUsd = abroadGross * (1 - abroadTaxRate / 100);
+
+      const homeLivingUsd = BASE_US_LIVING_USD * (homeLoc.index / 100);
+      const abroadLivingUsd = BASE_US_LIVING_USD * (abroadLoc.index / 100);
+
+      const homeSavingsUsd = homeNetUsd - homeLivingUsd;
+      const abroadSavingsUsd = abroadNetUsd - abroadLivingUsd;
+
+      const homeCurrMeta = PPP_DATA.currencies[homeLoc.currency] || { rateToUSD: 1, symbol: '$' };
+      const abroadCurrMeta = PPP_DATA.currencies[abroadLoc.currency] || { rateToUSD: 1, symbol: '$' };
+
+      const homeSavingsLocal = homeSavingsUsd / (homeCurrMeta.rateToUSD || 1);
+      const abroadSavingsLocal = abroadSavingsUsd / (abroadCurrMeta.rateToUSD || 1);
+
+      const fmtSignedUsd = (val) => `${val < 0 ? '-' : ''}$${formatNumber(Math.abs(Math.round(val)))}`;
+      const fmtSignedLocal = (val, sym) => `${val < 0 ? '-' : ''}${sym}${formatNumber(Math.abs(Math.round(val)))}`;
+
+      document.getElementById('reloc-home-tax-pill').textContent = `${homeTaxRate.toFixed(1)}% B2B Tax`;
+      document.getElementById('reloc-abroad-tax-pill').textContent = `${abroadTaxRate.toFixed(1)}% Emp Tax`;
+
+      document.getElementById('reloc-home-savings').textContent = `${fmtSignedUsd(homeSavingsUsd)} / yr`;
+      document.getElementById('reloc-home-savings-local').textContent = `~${fmtSignedLocal(homeSavingsLocal, homeCurrMeta.symbol)} ${homeLoc.currency} Annual Net Savings`;
+      document.getElementById('reloc-home-net').textContent = `$${formatNumber(Math.round(homeNetUsd))}`;
+      document.getElementById('reloc-home-col').textContent = `-$${formatNumber(Math.round(homeLivingUsd))}`;
+
+      document.getElementById('reloc-abroad-savings').textContent = `${fmtSignedUsd(abroadSavingsUsd)} / yr`;
+      document.getElementById('reloc-abroad-savings-local').textContent = `~${fmtSignedLocal(abroadSavingsLocal, abroadCurrMeta.symbol)} ${abroadLoc.currency} Annual Net Savings`;
+      document.getElementById('reloc-abroad-net').textContent = `$${formatNumber(Math.round(abroadNetUsd))}`;
+      document.getElementById('reloc-abroad-col').textContent = `-$${formatNumber(Math.round(abroadLivingUsd))}`;
+
+      const diffUsd = homeSavingsUsd - abroadSavingsUsd;
+      const verdictTitle = document.getElementById('reloc-verdict-title');
+      const verdictDesc = document.getElementById('reloc-verdict-desc');
+      const breakEvenPill = document.getElementById('reloc-break-even-pill');
+
+      const breakEvenRemoteGross = Math.max(0, (abroadSavingsUsd + homeLivingUsd) / Math.max(0.1, (1 - homeTaxRate / 100)));
+      breakEvenPill.innerHTML = `Break-even Remote Offer at Home: <strong class="text-[#A3E635]">$${formatNumber(Math.round(breakEvenRemoteGross))}/yr</strong>`;
+
+      if (diffUsd >= 0) {
+        const diffLocal = diffUsd / (homeCurrMeta.rateToUSD || 1);
+        verdictTitle.textContent = `Remote in ${homeLoc.country} Saves +$${formatNumber(Math.round(diffUsd))}/yr`;
+        verdictDesc.textContent = `Staying remote builds ~${homeCurrMeta.symbol}${formatNumber(Math.round(diffLocal))} more annual wealth than relocating on-site to ${abroadLoc.country}, thanks to lower living costs & contractor tax efficiency.`;
+      } else {
+        const adv = Math.abs(diffUsd);
+        verdictTitle.textContent = `Relocating to ${abroadLoc.country} Saves +$${formatNumber(Math.round(adv))}/yr`;
+        verdictDesc.textContent = `The on-site package outpaces remote savings after ${abroadLoc.country}'s ${abroadTaxRate.toFixed(1)}% income tax and local cost of living index (${abroadLoc.index}).`;
+      }
+    }
+
+    // Tab 2: Global & India Hourly Rate Calculator
+    const hourlyTargetNet = document.getElementById('hourly-target-net-usd');
+    const hourlyBillableHrs = document.getElementById('hourly-billable-hrs');
+    const hourlyBufferPct = document.getElementById('hourly-buffer-pct');
+
+    function calcHourlyRate() {
+      if (!hourlyCountrySelect || !hourlyTargetNet || !hourlyBillableHrs || !hourlyBufferPct) return;
+      const loc = resolveLocation(hourlyCountrySelect.value) || PPP_DATA.locations[2];
+      const currMeta = PPP_DATA.currencies[loc.currency] || { rateToUSD: 1, symbol: '$' };
+
+      const targetMonthlyNet = Math.max(100, parseFloat(hourlyTargetNet.value) || 0);
+      const weeklyHours = Math.min(80, Math.max(1, parseFloat(hourlyBillableHrs.value) || 35));
+      const bufferPct = Math.min(60, Math.max(0, parseFloat(hourlyBufferPct.value) || 12));
+
+      const annualTargetNet = targetMonthlyNet * 12;
+      const taxRate = loc.contractorTaxRate / 100;
+      const annualWithBuffer = annualTargetNet * (1 + bufferPct / 100);
+      const annualGrossUsd = annualWithBuffer / Math.max(0.25, (1 - taxRate));
+
+      const billableHoursPerYear = weeklyHours * 48; // 48 active billing weeks (4 weeks PTO/holidays)
+      const hourlyRateUsd = annualGrossUsd / billableHoursPerYear;
+      const hourlyRateLocal = hourlyRateUsd / (currMeta.rateToUSD || 1);
+      const dayRateUsd = hourlyRateUsd * 8;
+      const monthlyInvoiceUsd = annualGrossUsd / 12;
+      const monthlyInvoiceLocal = monthlyInvoiceUsd / (currMeta.rateToUSD || 1);
+      const taxReserveUsd = annualGrossUsd * taxRate;
+
+      document.getElementById('hourly-rate-usd').textContent = `$${hourlyRateUsd.toFixed(2)} / hr`;
+      document.getElementById('hourly-rate-local').textContent = `~${currMeta.symbol}${formatNumber(Math.round(hourlyRateLocal))} ${loc.currency} / hr in ${loc.country}`;
+      document.getElementById('hourly-day-rate').textContent = `$${formatNumber(Math.round(dayRateUsd))} / day`;
+      document.getElementById('hourly-monthly-invoice').textContent = `$${formatNumber(Math.round(monthlyInvoiceUsd))} / mo`;
+      document.getElementById('hourly-monthly-local').textContent = `~${currMeta.symbol}${formatNumber(Math.round(monthlyInvoiceLocal))} ${loc.currency} / mo gross`;
+      document.getElementById('hourly-annual-gross').textContent = `$${formatNumber(Math.round(annualGrossUsd))}`;
+      document.getElementById('hourly-tax-reserve').textContent = `-$${formatNumber(Math.round(taxReserveUsd))} (${loc.contractorTaxRate.toFixed(0)}%)`;
+    }
+
+    // Tab 3: International FX & Remittance Fee Saver
+    const fxInvoiceCurr = document.getElementById('fx-invoice-curr');
+    const fxMonthlyAmount = document.getElementById('fx-monthly-amount');
+    const fxMethod = document.getElementById('fx-method');
+
+    function calcFxRemittance() {
+      if (!fxCountrySelect || !fxInvoiceCurr || !fxMonthlyAmount || !fxMethod) return;
+      const loc = resolveLocation(fxCountrySelect.value) || PPP_DATA.locations[2];
+      const destMeta = PPP_DATA.currencies[loc.currency] || { rateToUSD: 1, symbol: '$' };
+      const srcMeta = PPP_DATA.currencies[fxInvoiceCurr.value] || { rateToUSD: 1, symbol: '$' };
+
+      const monthlyAmountSrc = Math.max(0, parseFloat(fxMonthlyAmount.value) || 0);
+      const monthlyUsd = monthlyAmountSrc * (srcMeta.rateToUSD || 1);
+
+      const channelFees = {
+        bank: { fxPct: 0.030, flatUsd: 25 },
+        paypal: { fxPct: 0.072, flatUsd: 0 },
+        wise: { fxPct: 0.0055, flatUsd: 3 },
+        zero: { fxPct: 0.0, flatUsd: 19 }
+      };
+
+      const selectedFee = channelFees[fxMethod.value] || channelFees.bank;
+      const optimalFee = channelFees.zero;
+
+      const currentFeeUsd = Math.min(monthlyUsd, monthlyUsd * selectedFee.fxPct + selectedFee.flatUsd);
+      const optimalFeeUsd = Math.min(monthlyUsd, monthlyUsd * optimalFee.fxPct + optimalFee.flatUsd);
+
+      const midMarketLocal = monthlyUsd / (destMeta.rateToUSD || 1);
+      const currentNetUsd = Math.max(0, monthlyUsd - currentFeeUsd);
+      const currentNetLocal = currentNetUsd / (destMeta.rateToUSD || 1);
+
+      const annualLossUsd = currentFeeUsd * 12;
+      const annualLossLocal = annualLossUsd / (destMeta.rateToUSD || 1);
+      const dragPct = monthlyUsd > 0 ? (currentFeeUsd / monthlyUsd) * 100 : 0;
+
+      const potentialSaveUsd = Math.max(0, (currentFeeUsd - optimalFeeUsd) * 12);
+      const potentialSaveLocal = potentialSaveUsd / (destMeta.rateToUSD || 1);
+
+      document.getElementById('fx-current-net').textContent = `${destMeta.symbol}${formatNumber(Math.round(currentNetLocal))}`;
+      document.getElementById('fx-midmarket-ref').textContent = `True Mid-Market Value: ${destMeta.symbol}${formatNumber(Math.round(midMarketLocal))} (${loc.currency})`;
+      document.getElementById('fx-annual-loss-local').textContent = `-${destMeta.symbol}${formatNumber(Math.round(annualLossLocal))} / yr`;
+      document.getElementById('fx-annual-loss-usd').textContent = `~$${formatNumber(Math.round(annualLossUsd))}/yr lost to spreads & wire fees`;
+      document.getElementById('fx-effective-drag').textContent = `Effective transfer drag: ${dragPct.toFixed(2)}% per invoice`;
+      document.getElementById('fx-yearly-save-local').textContent = `+${destMeta.symbol}${formatNumber(Math.round(potentialSaveLocal))} / yr`;
+      document.getElementById('fx-yearly-save-usd').textContent = `+$${formatNumber(Math.round(potentialSaveUsd))}/yr extra in pocket`;
+    }
+
+    const debouncedReloc = debounce(calcRelocateVsRemote, 100);
+    const debouncedHourly = debounce(calcHourlyRate, 100);
+    const debouncedFx = debounce(calcFxRemittance, 100);
+
+    if (relocHomeSelect) relocHomeSelect.addEventListener('change', calcRelocateVsRemote);
+    if (relocAbroadSelect) relocAbroadSelect.addEventListener('change', calcRelocateVsRemote);
+    if (relocRemoteUsd) {
+      relocRemoteUsd.addEventListener('input', debouncedReloc);
+      relocRemoteUsd.addEventListener('change', calcRelocateVsRemote);
+    }
+    if (relocAbroadUsd) {
+      relocAbroadUsd.addEventListener('input', debouncedReloc);
+      relocAbroadUsd.addEventListener('change', calcRelocateVsRemote);
+    }
+
+    if (hourlyCountrySelect) hourlyCountrySelect.addEventListener('change', calcHourlyRate);
+    if (hourlyTargetNet) {
+      hourlyTargetNet.addEventListener('input', debouncedHourly);
+      hourlyTargetNet.addEventListener('change', calcHourlyRate);
+    }
+    if (hourlyBillableHrs) {
+      hourlyBillableHrs.addEventListener('input', debouncedHourly);
+      hourlyBillableHrs.addEventListener('change', calcHourlyRate);
+    }
+    if (hourlyBufferPct) {
+      hourlyBufferPct.addEventListener('input', debouncedHourly);
+      hourlyBufferPct.addEventListener('change', calcHourlyRate);
+    }
+
+    if (fxCountrySelect) fxCountrySelect.addEventListener('change', calcFxRemittance);
+    if (fxInvoiceCurr) fxInvoiceCurr.addEventListener('change', calcFxRemittance);
+    if (fxMonthlyAmount) {
+      fxMonthlyAmount.addEventListener('input', debouncedFx);
+      fxMonthlyAmount.addEventListener('change', calcFxRemittance);
+    }
+    if (fxMethod) fxMethod.addEventListener('change', calcFxRemittance);
+
+    calcRelocateVsRemote();
+    calcHourlyRate();
+    calcFxRemittance();
+  }
+
   // --- Initialize App ---
   initCurrencies();
   initHiddenSelects();
@@ -2279,4 +2534,5 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCommunityFeed();
   renderCorridors();
   initTreatySelectors();
+  initGlobalCalculatorSuite();
 });
