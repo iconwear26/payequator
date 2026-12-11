@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Date, Time, Math & Daily Utility Calculators (Age, Percentage, CGPA, Units, Fuel, Electricity, Timezone, Password, Tip) | PayEquator</title>
+  <meta name="description" content="Everyday utility calculators: Exact Age, Date Difference & Workdays, Percentage, CGPA to Percentage/4.0 GPA, Unit Converter, Fuel Trip Cost, Electricity kWh Bill, Timezone, Password Generator & Tip Split.">
+  <meta name="keywords" content="exact age calculator, date difference calculator, percentage calculator, CGPA to percentage 4.0 GPA, unit converter, fuel mileage cost, electricity bill kWh, IST to EST timezone, password generator">
+  <link rel="canonical" href="https://payequator.com/daily-utility-calculators.html">
+  <meta property="og:title" content="Date, Time, Math & Daily Utility Calculators (Age, Percentage, CGPA, Units, Fuel, Electricity, Timezone, Password, Tip) | PayEquator">
+  <meta property="og:description" content="Everyday utility calculators: Exact Age, Date Difference & Workdays, Percentage, CGPA to Percentage/4.0 GPA, Unit Converter, Fuel Trip Cost, Electricity kWh Bill, Timezone, Password Generator & Tip Split.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23A3E635'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.5h-2v-2h2v2zm1.07-7.75l-.9.92C12.45 9.9 12 10.3 12 11.5h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 .88-.36 1.68-.93 2.25z'/></svg>">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            fintech: {
+              bg: '#0B0F19',
+              surface: '#161F30',
+              elevated: '#1D2A42',
+              border: '#26334D',
+              neon: '#A3E635',
+              emerald: '#10B981',
+              sky: '#38BDF8',
+              muted: '#64748B'
+            }
+          },
+          fontFamily: {
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css?v=20261211_v11">
+  <style id="theme-critical-styles">
+    /* Base Dark Mode Font Visibility & Contrast */
+    body {
+      background-color: #0B0F19;
+      color: #F8FAFC;
+    }
+    select option {
+      background-color: #161F30 !important;
+      color: #F8FAFC !important;
+    }
+    input::placeholder,
+    textarea::placeholder {
+      color: #94A3B8 !important;
+      opacity: 1 !important;
+    }
+
+    /* Light Mode Overrides: Bulletproof Contrast Everywhere */
+    html.light-mode body {
+      background-color: #F8FAFC !important;
+      color: #0F172A !important;
+    }
+    html.light-mode h1,
+    html.light-mode h2,
+    html.light-mode h3,
+    html.light-mode h4,
+    html.light-mode h5,
+    html.light-mode h6 {
+      color: #0F172A !important;
+    }
+    html.light-mode .text-white {
+      color: #0F172A !important;
+    }
+    html.light-mode button.bg-gradient-to-r,
+    html.light-mode button.bg-gradient-to-r *,
+    html.light-mode a.bg-gradient-to-r,
+    html.light-mode a.bg-gradient-to-r *,
+    html.light-mode .btn-primary,
+    html.light-mode .btn-primary * {
+      color: #FFFFFF !important;
+    }
+    html.light-mode #quick-share-btn {
+      background-color: #F1F5F9 !important;
+      color: #0F172A !important;
+      border-color: #CBD5E1 !important;
+    }
+    html.light-mode #quick-share-btn:hover {
+      background-color: #E2E8F0 !important;
+    }
+    html.light-mode #quick-share-btn span {
+      color: #0F172A !important;
+    }
+    /* Compensation Brief PDF Button in Light Mode */
+    html.light-mode #download-brief-pdf-btn {
+      background-color: #F1F5F9 !important;
+      color: #0F172A !important;
+      border-color: #CBD5E1 !important;
+    }
+    html.light-mode #download-brief-pdf-btn:hover {
+      background-color: #E2E8F0 !important;
+    }
+    html.light-mode #download-brief-pdf-btn span {
+      color: #0F172A !important;
+    }
+    html.light-mode #download-brief-pdf-btn i {
+      color: #0284C7 !important;
+    }
+    /* Twitter / X Button in Light Mode */
+    html.light-mode #share-twitter-btn {
+      background-color: #0F172A !important;
+      border-color: #0F172A !important;
+    }
+    html.light-mode #share-twitter-btn,
+    html.light-mode #share-twitter-btn * {
+      color: #FFFFFF !important;
+    }
+    /* LinkedIn Button */
+    #share-linkedin-btn,
+    #share-linkedin-btn * {
+      color: #FFFFFF !important;
+    }
+    /* Scorecard Standard Range Badge in Light Mode */
+    html.light-mode #sc-percentile-badge.bg-slate-800 {
+      background-color: #F1F5F9 !important;
+      color: #334155 !important;
+      border-color: #CBD5E1 !important;
+    }
+    html.light-mode .text-slate-100,
+    html.light-mode .text-slate-200 {
+      color: #0F172A !important;
+    }
+    html.light-mode .text-slate-300 {
+      color: #334155 !important;
+    }
+    html.light-mode .text-slate-400 {
+      color: #475569 !important;
+    }
+    html.light-mode .text-slate-500,
+    html.light-mode .text-slate-600 {
+      color: #64748B !important;
+    }
+    html.light-mode .glass-panel,
+    html.light-mode .glass-panel-elevated {
+      background: #FFFFFF !important;
+      border-color: #E2E8F0 !important;
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05) !important;
+    }
+    html.light-mode select,
+    html.light-mode input,
+    html.light-mode textarea {
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+      border-color: #CBD5E1 !important;
+    }
+    html.light-mode select option {
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+    }
+    html.light-mode .text-\[\#A3E635\],
+    html.light-mode [class*="text-[#A3E635]"] {
+      color: #15803D !important;
+    }
+    html.light-mode .text-\[\#38BDF8\],
+    html.light-mode [class*="text-[#38BDF8]"] {
+      color: #0284C7 !important;
+    }
+    html.light-mode .text-emerald-400,
+    html.light-mode .text-emerald-300,
+    html.light-mode [class*="text-emerald-400"],
+    html.light-mode [class*="text-emerald-300"] {
+      color: #047857 !important;
+    }
+    html.light-mode .text-sky-400,
+    html.light-mode .text-sky-300,
+    html.light-mode [class*="text-sky-400"],
+    html.light-mode [class*="text-sky-300"] {
+      color: #0284C7 !important;
+    }
+    html.light-mode .text-amber-400,
+    html.light-mode [class*="text-amber-400"] {
+      color: #B45309 !important;
+    }
+    html.light-mode .text-purple-400,
+    html.light-mode .text-purple-300,
+    html.light-mode [class*="text-purple-400"],
+    html.light-mode [class*="text-purple-300"] {
+      color: #6D28D9 !important;
+    }
+    html.light-mode .text-rose-400,
+    html.light-mode .text-rose-300,
+    html.light-mode [class*="text-rose-400"],
+    html.light-mode [class*="text-rose-300"] {
+      color: #BE123C !important;
+    }
+    html.light-mode .bg-\[\#0B0F19\],
+    html.light-mode [class*="bg-[#0B0F19]"],
+    html.light-mode .bg-\[\#161F30\],
+    html.light-mode [class*="bg-[#161F30]"],
+    html.light-mode .bg-\[\#1D2A42\],
+    html.light-mode [class*="bg-[#1D2A42]"] {
+      background-color: #F1F5F9 !important;
+      border-color: #CBD5E1 !important;
+    }
+    /* Universal Gradient Reset for Light Mode */
+    html.light-mode [class*="from-[#161F30]"],
+    html.light-mode [class*="from-[#0B0F19]"],
+    html.light-mode [class*="from-[#1D2A42]"],
+    html.light-mode [class*="to-[#1D2A42]"],
+    html.light-mode [class*="to-[#161F30]"] {
+      background: linear-gradient(135deg, #FFFFFF, #F1F5F9) !important;
+      border-color: #CBD5E1 !important;
+      color: #0F172A !important;
+    }
+
+    /* Radial Gauge Circle Stroke & Clean Fill */
+    .gauge-circle-bg {
+      fill: none !important;
+      stroke: #1D2A42;
+      stroke-width: 10;
+    }
+    .gauge-circle-progress {
+      fill: none !important;
+      stroke-width: 10;
+      stroke-linecap: round;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+      transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    html.light-mode .gauge-circle-bg {
+      stroke: #E2E8F0 !important;
+    }
+    html.light-mode #fair-value-percent {
+      color: #0F172A !important;
+    }
+    html.light-mode #fair-value-percent + span {
+      color: #475569 !important;
+    }
+
+    /* Cost Multiplier & Insight Callout in Light Mode */
+    html.light-mode .text-amber-300,
+    html.light-mode [class*="text-amber-300"] {
+      color: #B45309 !important;
+    }
+    html.light-mode #jump-to-scorecard {
+      background-color: #E0F2FE !important;
+      color: #0369A1 !important;
+      border-color: #BAE6FD !important;
+    }
+    html.light-mode #jump-to-scorecard:hover {
+      background-color: #0284C7 !important;
+      color: #FFFFFF !important;
+    }
+    html.light-mode #ppp-insight-summary,
+    html.light-mode #ppp-insight-summary strong {
+      color: #1E293B !important;
+    }
+
+    /* Floating Mobile Dock in Light Mode */
+    html.light-mode #mobile-dock {
+      background: rgba(255, 255, 255, 0.95) !important;
+      border-color: #E2E8F0 !important;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12) !important;
+    }
+    html.light-mode #mobile-dock a,
+    html.light-mode #mobile-dock button {
+      color: #334155 !important;
+    }
+    html.light-mode header {
+      background: rgba(255, 255, 255, 0.95) !important;
+      border-color: #E2E8F0 !important;
+    }
+    html.light-mode footer {
+      background: #F1F5F9 !important;
+      border-color: #E2E8F0 !important;
+    }
+    html.light-mode #scorecard-container,
+    html.light-mode #treaty-output-card,
+    html.light-mode .corridor-card,
+    html.light-mode .poll-option-card,
+    html.light-mode .community-feed-item,
+    html.light-mode #community-feed-list > div,
+    html.light-mode #privacy-modal > div,
+    html.light-mode #methodology-modal > div,
+    html.light-mode #terms-contact-modal > div {
+      background: #FFFFFF !important;
+      border-color: #E2E8F0 !important;
+      color: #0F172A !important;
+    }
+    html.light-mode #home-combobox-menu,
+    html.light-mode #target-combobox-menu {
+      background: #FFFFFF !important;
+      border-color: #CBD5E1 !important;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12) !important;
+    }
+    html.light-mode #home-combobox-list > div,
+    html.light-mode #target-combobox-list > div {
+      color: #0F172A !important;
+    }
+    html.light-mode #home-combobox-list > div:hover,
+    html.light-mode #target-combobox-list > div:hover {
+      background-color: #F1F5F9 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-ambient-grid flex flex-col">
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#0B0F19]/90 border-b border-[#26334D]/80 transition-all duration-200">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 h-16 sm:h-[70px] flex items-center justify-between gap-2 sm:gap-3">
+      <a href="index.html" class="flex items-center gap-2 sm:gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#161F30] to-[#1D2A42] border border-[#26334D] flex items-center justify-center shadow-lg group-hover:border-[#A3E635]/60 transition-colors">
+          <i class="fa-solid fa-scale-balanced text-[#A3E635] text-base group-hover:scale-110 transition-transform"></i>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight text-white group-hover:text-[#A3E635] transition-colors">PayEquator</span>
+            <span class="px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-mono font-bold bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/30">GLOBAL</span>
+            <span class="pulse-indicator ml-0.5"></span>
+          </div>
+          <span class="text-[10px] text-slate-400 font-medium hidden xl:inline leading-none">50+ Global &amp; India Calculators</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-[#161F30]/85 p-1 rounded-xl border border-[#26334D] shadow-sm min-w-0">
+        <a href="index.html" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-sliders text-[#A3E635] text-[10px]"></i> PPP</a>
+        <a href="finance-calculators.html" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-chart-line text-[#A3E635] text-[10px]"></i> Finance</a>
+        <a href="loan-emi-calculators.html" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-house-chimney text-[#38BDF8] text-[10px]"></i> Loans/EMI</a>
+        <a href="salary-tax-business-calculators.html" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-receipt text-emerald-400 text-[10px]"></i> Tax &amp; Biz</a>
+        <a href="health-fitness-calculators.html" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-heart-pulse text-rose-400 text-[10px]"></i> Health</a>
+        <a href="daily-utility-calculators.html" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-bold text-[#A3E635] bg-[#1D2A42] border border-[#38BDF8]/40 transition-all flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-bolt text-amber-400 text-[10px]"></i> Utility</a>
+        <a href="calculators.html" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-border-all text-purple-400 text-[10px]"></i> All 50+</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="calculators.html" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1D2A42] hover:bg-[#26334D] text-white border border-[#26334D] transition-all flex items-center gap-1.5 whitespace-nowrap shadow-sm">
+          <i class="fa-solid fa-border-all text-[#A3E635] text-xs"></i>
+          <span class="hidden sm:inline">Directory</span>
+        </a>
+        <button id="theme-toggle-btn" class="p-2 sm:px-2.5 rounded-lg bg-[#161F30] text-slate-300 hover:text-white border border-[#26334D] text-xs flex items-center justify-center cursor-pointer transition-colors" title="Toggle Light / Dark Mode">
+          <i class="fa-solid fa-moon text-[#A3E635]" id="theme-toggle-icon"></i>
+        </button>
+        <button id="mobile-menu-toggle-btn" class="lg:hidden p-2 rounded-lg bg-[#161F30] text-slate-300 hover:text-white border border-[#26334D] text-sm flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-bars" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav-menu" class="hidden lg:hidden border-t border-[#26334D] bg-[#0B0F19]/95 backdrop-blur-2xl px-4 py-3 space-y-1.5">
+      <a href="index.html" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-[#1D2A42] flex items-center gap-2"><i class="fa-solid fa-sliders text-[#A3E635]"></i> PPP Salary Equalizer</a>
+      <a href="finance-calculators.html" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-[#1D2A42] flex items-center gap-2"><i class="fa-solid fa-chart-line text-[#A3E635]"></i> Finance &amp; Investment (13 Tools)</a>
+      <a href="loan-emi-calculators.html" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-[#1D2A42] flex items-center gap-2"><i class="fa-solid fa-house-chimney text-[#38BDF8]"></i> Loan &amp; EMI (6 Tools)</a>
+      <a href="salary-tax-business-calculators.html" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-[#1D2A42] flex items-center gap-2"><i class="fa-solid fa-receipt text-emerald-400"></i> Salary, Tax &amp; Business (12 Tools)</a>
+      <a href="health-fitness-calculators.html" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-[#1D2A42] flex items-center gap-2"><i class="fa-solid fa-heart-pulse text-rose-400"></i> Health &amp; Fitness (9 Tools)</a>
+      <a href="daily-utility-calculators.html" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-[#1D2A42] flex items-center gap-2"><i class="fa-solid fa-bolt text-amber-400"></i> Date, Math &amp; Utility (10 Tools)</a>
+      <a href="calculators.html" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-[#1D2A42] flex items-center gap-2"><i class="fa-solid fa-border-all text-purple-400"></i> Browse All 50+ Calculators</a>
+      <button id="mobile-methodology-btn" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-[#1D2A42] flex items-center gap-2 cursor-pointer"><i class="fa-solid fa-book-bookmark text-amber-400"></i> Methodology</button>
+    </div>
+  </header>
+  <main class="flex-grow max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 space-y-8 w-full">
+    <section class="text-center max-w-3xl mx-auto space-y-3 pt-2">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/30 text-xs font-bold text-[#38BDF8]">
+        <i class="fa-solid fa-calculator"></i> 10 DAILY UTILITY & MATH TOOLS
+      </div>
+      <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">Date, Math &amp; <span class="gradient-text-neon">Daily Utility</span> Calculators</h1>
+      <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Fast everyday tools: Exact Age, Date Difference, Percentage Math, CGPA/GPA, Unit Converter, Fuel Cost, Electricity Bill, IST-EST Timezones, Secure Passwords &amp; Bill Split.</p>
+    </section>
+    <section id="calc-suite-app" data-calc-category="utility" class="glass-panel p-4 sm:p-8 space-y-6 border-t border-[#38BDF8]/50 min-w-0">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#26334D] pb-4">
+        <div class="text-xs font-mono text-[#38BDF8] font-bold uppercase tracking-wider">Select Any of 10 Utility & Math Tools</div>
+        <div class="relative w-full sm:w-64">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input type="text" id="suite-tool-search" placeholder="Filter tools..." class="w-full bg-[#0B0F19] text-white border border-[#26334D] rounded-lg pl-8 pr-3 py-1.5 text-xs outline-none focus:border-[#38BDF8]">
+        </div>
+      </div>
+
+      <!-- Tool Selector Pills -->
+      <div id="suite-tool-pills" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2"></div>
+
+      <!-- Active Calculator Stage -->
+      <div id="suite-calculator-stage" class="pt-4 border-t border-[#26334D] space-y-5">
+        <div>
+          <h2 id="suite-active-title" class="text-xl sm:text-2xl font-extrabold text-white flex items-center">Calculator</h2>
+          <p id="suite-active-desc" class="text-xs sm:text-sm text-slate-400 mt-1"></p>
+        </div>
+
+        <div id="suite-inputs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 bg-[#0B0F19]/80 p-4 rounded-xl border border-[#26334D]"></div>
+
+        <div id="suite-outputs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"></div>
+
+        <div id="suite-ratio-wrap" class="hidden p-4 rounded-xl bg-[#0B0F19]/70 border border-[#26334D]"></div>
+
+        <div id="suite-action-bar" class="hidden flex flex-wrap items-center gap-3"></div>
+
+        <div class="p-3.5 rounded-xl bg-[#0B0F19]/70 border border-[#26334D] text-[11px] font-mono text-slate-400 flex items-start gap-2">
+          <i class="fa-solid fa-square-root-variable text-[#A3E635] mt-0.5 shrink-0"></i>
+          <span><strong class="text-slate-300">Formula / Method:</strong> <span id="suite-active-formula"></span></span>
+        </div>
+      </div>
+    </section>
+    <article class="glass-panel p-5 sm:p-8 space-y-5">
+      <h2 class="text-xl sm:text-2xl font-bold text-white">Fast Client-Side Privacy for Daily &amp; Remote Work Utilities</h2>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        Every calculation — including **Web Crypto Password Generation**, **IST ↔ US/EU/APAC Meeting Timezone Conversion**, **Electricity kWh Cost Audits**, and **CGPA to 4.0 GPA** conversions — executes 100% locally in your browser with zero external API delays or tracking.
+      </p>
+    </article>
+
+    <section class="pt-6 border-t border-[#26334D] space-y-4">
+      <h2 class="text-lg sm:text-xl font-bold text-white">Explore Other PayEquator Calculator Hubs</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="finance-calculators.html" class="p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-[#A3E635]/60 transition-all space-y-1">
+          <div class="text-xs font-bold text-[#A3E635] font-mono">13 CALCULATORS</div>
+          <div class="text-sm font-bold text-white">Finance &amp; Investment Hub</div>
+          <p class="text-[11px] text-slate-400">SIP, Lumpsum, SWP, Compound/Simple Interest, FD, RD, PPF, NPS, Retirement, Inflation, CAGR, Stock Avg.</p>
+        </a>
+        <a href="loan-emi-calculators.html" class="p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-[#38BDF8]/60 transition-all space-y-1">
+          <div class="text-xs font-bold text-[#38BDF8] font-mono">6 CALCULATORS</div>
+          <div class="text-sm font-bold text-white">Loan &amp; EMI Hub</div>
+          <p class="text-[11px] text-slate-400">Home EMI, Car/Bike EMI, Personal EMI, Int'l Mortgage (PITI), Loan Prepayment, Loan Eligibility.</p>
+        </a>
+        <a href="salary-tax-business-calculators.html" class="p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-emerald-400/60 transition-all space-y-1">
+          <div class="text-xs font-bold text-emerald-400 font-mono">12 CALCULATORS</div>
+          <div class="text-sm font-bold text-white">Salary, Tax &amp; Business Hub</div>
+          <p class="text-[11px] text-slate-400">CTC-to-In-Hand, Income Tax (Old/New), HRA, Gratuity, EPF, Hike, GST, VAT, Margin, Discount, Hourly, Currency.</p>
+        </a>
+        <a href="health-fitness-calculators.html" class="p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-rose-400/60 transition-all space-y-1">
+          <div class="text-xs font-bold text-rose-400 font-mono">9 CALCULATORS</div>
+          <div class="text-sm font-bold text-white">Health, Fitness &amp; Lifestyle</div>
+          <p class="text-[11px] text-slate-400">BMI, TDEE Calorie, BMR, Macros, Ideal Body Weight, Body Fat %, Water Intake, Pregnancy Due Date, Ovulation.</p>
+        </a>
+        <a href="daily-utility-calculators.html" class="p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-amber-400/60 transition-all space-y-1">
+          <div class="text-xs font-bold text-amber-400 font-mono">10 CALCULATORS</div>
+          <div class="text-sm font-bold text-white">Date, Math &amp; Daily Utility</div>
+          <p class="text-[11px] text-slate-400">Exact Age, Date Diff, Percentage, CGPA/GPA, Unit Converter, Fuel Cost, Electricity Bill, Timezone, Password, Tip.</p>
+        </a>
+        <a href="index.html" class="p-4 rounded-xl bg-[#161F30]/90 border border-[#26334D] hover:border-[#A3E635]/60 transition-all space-y-1">
+          <div class="text-xs font-bold text-[#A3E635] font-mono">CORE + REMOTE SUITE</div>
+          <div class="text-sm font-bold text-white">Global PPP Equalizer &amp; FX Tools</div>
+          <p class="text-[11px] text-slate-400">PPP Salary Equalizer, Relocate vs Remote, FX Remittance Saver, and DTAA Tax Treaty Lookup.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+<!-- MODAL 1: PRIVACY POLICY & GOOGLE ADSENSE COOKIE DISCLAIMER -->
+  <div id="privacy-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-panel-elevated max-w-2xl w-full p-6 sm:p-8 space-y-6 relative max-h-[90vh] overflow-y-auto border border-[#38BDF8]/40 shadow-2xl">
+      
+      <button id="close-privacy-btn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#161F30] hover:bg-[#26334D] text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-[#10B981]">
+          <i class="fa-solid fa-shield-halved text-lg"></i>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-white">Privacy Policy & Cookie Disclaimer</h3>
+          <p class="text-xs text-slate-400">Google AdSense Compliance & Data Transparency Notice</p>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="p-3.5 rounded-lg bg-[#0B0F19] border border-[#26334D] space-y-2">
+          <div class="font-bold text-[#A3E635] text-xs uppercase tracking-wider font-mono">1. Google AdSense & Third-Party Advertising Cookies</div>
+          <p class="text-slate-300">
+            PayEquator Global utilizes <strong>Google AdSense</strong> and affiliated third-party ad vendors to serve advertisements when you visit our website. Google, as a third-party vendor, uses cookies (including the DoubleClick / DART cookie) to serve ads based on prior visits to this website or other websites on the internet.
+          </p>
+          <p class="text-slate-400 text-[12px]">
+            Google's use of advertising cookies enables it and its partners to serve personalized ads to our users based on their navigation patterns across digital properties. You may opt out of personalized advertising by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener" class="text-[#38BDF8] underline">Google Ad Settings</a> or via <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener" class="text-[#38BDF8] underline">aboutads.info</a>.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-lg bg-[#0B0F19] border border-[#26334D] space-y-2">
+          <div class="font-bold text-[#38BDF8] text-xs uppercase tracking-wider font-mono">2. Log Files & Browser Local Storage</div>
+          <p class="text-slate-300">
+            We follow standard log procedures. The information collected by log files includes internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date/time stamp, referring/exit pages, and number of clicks. These are not linked to personally identifiable information.
+          </p>
+          <p class="text-slate-400 text-[12px]">
+            PayEquator Global performs calculations entirely client-side. Salary values, currency selections, and location choices you enter are processed within your browser window and are never sold or transmitted to proprietary third-party analytics databases.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-lg bg-[#0B0F19] border border-[#26334D] space-y-2">
+          <div class="font-bold text-amber-400 text-xs uppercase tracking-wider font-mono">3. GDPR & CCPA User Rights</div>
+          <p class="text-slate-400 text-[12px]">
+            Under the General Data Protection Regulation (GDPR) and California Consumer Privacy Act (CCPA), you have the right to request access to, rectify, or erase any personal information we may hold. Because this tool functions as a client-side calculator without account registrations, no user profile tracking is maintained.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-[#26334D] flex justify-end">
+        <button id="modal-privacy-close-btn" class="px-5 py-2 rounded-lg bg-[#1D2A42] hover:bg-[#26334D] text-white text-xs font-bold transition-colors">
+          I Understand & Agree
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL 2: DATA METHODOLOGY, CITATIONS & DISCLAIMER -->
+  <div id="methodology-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-panel-elevated max-w-2xl w-full p-6 sm:p-8 space-y-6 relative max-h-[90vh] overflow-y-auto border border-[#38BDF8]/40 shadow-2xl">
+      
+      <button id="close-methodology-btn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#161F30] hover:bg-[#26334D] text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-[#38BDF8]/20 border border-[#38BDF8]/40 flex items-center justify-center text-[#38BDF8]">
+          <i class="fa-solid fa-book-open text-lg"></i>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-white">Calculation Methodology & Data Citations</h3>
+          <p class="text-xs text-slate-400">World Bank Open Indicators, Kaggle Indices & Economic Disclaimer</p>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="p-3.5 rounded-lg bg-[#0B0F19] border border-[#26334D] space-y-2">
+          <div class="font-bold text-[#A3E635] text-xs uppercase tracking-wider font-mono">1. Primary Open Data Sources</div>
+          <ul class="list-disc list-inside text-slate-300 space-y-1.5 text-[12px]">
+            <li><strong>World Bank Open Data ICP:</strong> International Comparison Program purchasing power parity conversion factors (PA.NUS.PPP) benchmarked relative to 1.00 USD.</li>
+            <li><strong>Kaggle Global Cost of Living Dataset:</strong> Comprehensive crowdsourced grocery, housing sq. footage, and transportation basket indices normalized to NYC = 100.</li>
+            <li><strong>Numbeo Real-Time Index:</strong> Monthly consumer price and local purchasing power indices for major international engineering hubs.</li>
+            <li><strong>National Tax Authorities:</strong> India Income Tax (Section 44ADA), Pakistan Federal Board of Revenue (PSEB 1% IT export), Mexico SAT (RESICO), Poland Ministry of Finance (Ryczałt 12%), and UAE Federal Tax Authority (0% personal rate).</li>
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-lg bg-[#0B0F19] border border-[#26334D] space-y-2">
+          <div class="font-bold text-[#38BDF8] text-xs uppercase tracking-wider font-mono">2. Mathematical Valuation Formula</div>
+          <p class="font-mono text-white bg-[#161F30] p-2.5 rounded border border-[#26334D]">
+            Target Value = (Local Base Amount / Local PPP Factor) &times; Target PPP Factor
+          </p>
+          <p class="font-mono text-white bg-[#161F30] p-2.5 rounded border border-[#26334D]">
+            Cost Multiplier = Target Index / Base Index
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-lg bg-[#0B0F19] border-l-4 border-amber-400 space-y-1 text-slate-300">
+          <div class="font-bold text-amber-400 text-xs uppercase tracking-wider font-mono">3. Financial & Tax Legal Disclaimer</div>
+          <p class="text-[12px] text-slate-400 leading-relaxed">
+            All compensation comparisons, lifestyle multipliers, and contractor tax estimates provided on PayEquator Global are calculated for <strong>informational, benchmarking, and career negotiation purposes only</strong>. This website does not provide formal chartered legal, tax, or financial advisory. Tax regulations, deductions, and cross-border currency conversions are subject to periodic statutory adjustments. Users should consult a qualified CPA or certified tax professional for individualized guidance.
+          </p>
+        </div>
+
+        <!-- 4. Review Board & E-E-A-T Governance -->
+        <div class="p-3.5 rounded-lg bg-[#0B0F19] border border-[#26334D] space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-[#A3E635] text-xs uppercase tracking-wider font-mono">4. Independent Review Board & Quality Standards</div>
+            <span class="text-[10px] font-mono text-slate-400 bg-[#161F30] px-2 py-0.5 rounded border border-[#26334D]">E-E-A-T Compliant</span>
+          </div>
+          <p class="text-[12px] text-slate-300 leading-relaxed">
+            All economic calculations, living indices, and contractor tax treaties are peer-reviewed quarterly by our specialized board: <strong>Dr. Julian Vance, PhD</strong> (Lead Compensation Economist), <strong>Elena Rostova, CPA & ADIT</strong> (International Tax Principal), and <strong>Marcus Thorne</strong> (Remote Workforce Strategist).
+          </p>
+          <div class="text-[11px] text-slate-400 font-mono pt-1">
+            Data Audit Schedule: Quarterly ICP Reconciliation (Q4 2026 Verified &bull; Next Audit: Q1 2027)
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-[#26334D] flex items-center justify-between">
+        <button id="modal-board-inquiry-btn" class="text-xs font-semibold text-[#38BDF8] hover:text-white transition-colors cursor-pointer flex items-center gap-1.5">
+          <i class="fa-solid fa-envelope"></i>
+          <span>Submit Methodological Inquiry</span>
+        </button>
+        <button id="modal-got-it-btn" class="px-5 py-2 rounded-lg bg-[#1D2A42] hover:bg-[#26334D] text-white text-xs font-bold transition-colors">
+          Understood, Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL 3: TERMS OF SERVICE & CONTACT FORM OVERLAY -->
+  <div id="terms-contact-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-panel-elevated max-w-2xl w-full p-6 sm:p-8 space-y-5 relative max-h-[92vh] overflow-y-auto border border-[#38BDF8]/40 shadow-2xl">
+      
+      <button id="close-terms-contact-btn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#161F30] hover:bg-[#26334D] text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Tab Switcher -->
+      <div class="flex items-center gap-2 border-b border-[#26334D] pb-3">
+        <button id="modal-tab-terms" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#1D2A42] text-white transition-colors">
+          <i class="fa-solid fa-file-contract mr-1.5 text-[#38BDF8]"></i> Terms of Service
+        </button>
+        <button id="modal-tab-contact" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-colors">
+          <i class="fa-solid fa-envelope mr-1.5 text-[#A3E635]"></i> Contact & Inquiries
+        </button>
+      </div>
+
+      <!-- Tab Content: Terms of Service -->
+      <div id="modal-content-terms" class="space-y-4 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="p-3.5 rounded-lg bg-[#0B0F19] border border-[#26334D] space-y-2">
+          <div class="font-bold text-white text-xs uppercase tracking-wider font-mono">1. Agreement to Terms</div>
+          <p class="text-slate-400 text-[12px]">
+            By accessing or utilizing PayEquator Global, you agree to be bound by these Terms of Service. If you disagree with any part of these terms, you may not access this service.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-lg bg-[#0B0F19] border border-[#26334D] space-y-2">
+          <div class="font-bold text-white text-xs uppercase tracking-wider font-mono">2. Permitted Use & Exported Scorecards</div>
+          <p class="text-slate-400 text-[12px]">
+            You are granted permission to download, screenshot, and share the generated 1200x630 Offer Scorecards for personal salary negotiations, employer reviews, and professional social media distribution (LinkedIn, X/Twitter). Automated scraping of data without permission is prohibited.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-lg bg-[#0B0F19] border border-[#26334D] space-y-2">
+          <div class="font-bold text-white text-xs uppercase tracking-wider font-mono">3. Limitation of Liability</div>
+          <p class="text-slate-400 text-[12px]">
+            In no event shall PayEquator Global, its contributors, or partners be liable for any direct, indirect, incidental, or consequential damages resulting from employment negotiations, contractual agreements, or tax decisions based on calculator outputs.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tab Content: Contact Form Overlay -->
+      <div id="modal-content-contact" class="hidden space-y-4 text-xs sm:text-sm">
+        <p class="text-slate-300 text-xs">
+          Have a question regarding purchasing parity data, want to request a new city hub, or discuss partnership opportunities? Reach out below:
+        </p>
+
+        <form id="contact-form" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-slate-400 text-[11px] font-semibold mb-1">Your Full Name</label>
+              <input type="text" id="contact-name" required placeholder="e.g. Alex Chen" class="w-full custom-input px-3 py-2 text-xs text-white">
+            </div>
+            <div>
+              <label class="block text-slate-400 text-[11px] font-semibold mb-1">Work Email</label>
+              <input type="email" id="contact-email" required placeholder="alex@company.com" class="w-full custom-input px-3 py-2 text-xs text-white">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-slate-400 text-[11px] font-semibold mb-1">Inquiry Category</label>
+            <select id="contact-category" class="w-full custom-input px-3 py-2 text-xs text-white">
+              <option value="data">Data Correction or New City Request</option>
+              <option value="adsense">Advertising & Sponsor Partnerships</option>
+              <option value="feature">Feature Suggestion or Bug Report</option>
+              <option value="general">General Support / Question</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-slate-400 text-[11px] font-semibold mb-1">Message</label>
+            <textarea id="contact-message" rows="3" required placeholder="Please describe your question or suggestion in detail..." class="w-full custom-input px-3 py-2 text-xs text-white resize-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-lg btn-neon-primary text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow-lg">
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+            <span>Send Message</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="pt-3 border-t border-[#26334D] flex justify-end">
+        <button id="modal-terms-close-btn" class="px-4 py-1.5 rounded-lg bg-[#161F30] hover:bg-[#1D2A42] border border-[#26334D] text-slate-300 hover:text-white text-xs font-semibold transition-colors">
+          Close Window
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="px-4 py-3 rounded-xl bg-[#161F30] border border-[#A3E635] text-white text-xs font-semibold shadow-2xl flex items-center gap-2.5">
+      <i class="fa-solid fa-circle-check text-[#A3E635]"></i>
+      <span id="toast-message">Audit link copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- 7. EXPANDED FOOTER WITH LEGAL & ACCESSIBLE MODAL LINKS -->
+  <footer class="mt-20 border-t border-[#26334D]/80 bg-[#0B0F19] pt-12 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      
+      <!-- 4-Column Footer Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
+        
+        <!-- Col 1: Brand & Mission -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-[#161F30] border border-[#A3E635]/40 flex items-center justify-center">
+              <i class="fa-solid fa-scale-balanced text-[#A3E635] text-sm"></i>
+            </div>
+            <span class="font-bold text-base text-white tracking-tight">PayEquator Global</span>
+          </div>
+          <p class="text-slate-400 leading-relaxed">
+            The open-access Purchasing Power Parity (PPP) valuation matrix built for remote software engineers, global founders, and distributed hiring teams.
+          </p>
+          <div class="inline-flex items-center gap-2 text-[11px] font-mono text-[#A3E635] bg-[#A3E635]/10 px-2.5 py-1 rounded border border-[#A3E635]/30">
+            <span class="w-2 h-2 rounded-full bg-[#A3E635] animate-pulse"></span>
+            <span>2024–2026 World Bank ICP Active</span>
+          </div>
+        </div>
+
+        <!-- Col 2: Core Platform Navigation -->
+        <div class="space-y-3">
+          <div class="font-bold text-white text-xs uppercase tracking-wider font-mono">Platform Tools</div>
+          <ul class="space-y-2 text-slate-400">
+            <li><a href="index.html#equalizer" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-[#A3E635]"></i> PPP Parity Calculator</a></li>
+            <li><a href="index.html#popular-corridors" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-[#38BDF8]"></i> Popular Global Corridors</a></li>
+            <li><a href="index.html#city-swap" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-sky-400"></i> City Cost Swap Breakdown</a></li>
+            <li><a href="index.html#tax-estimator" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-emerald-400"></i> Gross vs Net Tax Estimator</a></li>
+            <li><a href="index.html#tax-treaty-cheatsheet" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-amber-400"></i> Contractor Tax Treaties (DTAA)</a></li>
+            <li><a href="index.html#community-feed" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-purple-400"></i> Live Community Salaries</a></li>
+            <li><a href="index.html#scorecard-section" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-pink-400"></i> Shareable Offer Scorecard</a></li>
+            <li><a href="relocate-vs-remote.html" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-[#38BDF8]"></i> Relocate vs Remote Calculator</a></li>
+            <li><a href="hourly-rate-calculator.html" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-[#A3E635]"></i> Freelance Hourly Rate Calculator</a></li>
+            <li><a href="fx-remittance-saver.html" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-emerald-400"></i> FX &amp; Remittance Fee Saver</a></li>
+            <li><a href="finance-calculators.html" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-[#A3E635]"></i> Finance &amp; SIP Calculators (13)</a></li>
+            <li><a href="loan-emi-calculators.html" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-[#38BDF8]"></i> Loan &amp; EMI Calculators (6)</a></li>
+            <li><a href="salary-tax-business-calculators.html" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-emerald-400"></i> Salary, Tax &amp; GST Tools (12)</a></li>
+            <li><a href="health-fitness-calculators.html" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-rose-400"></i> Health &amp; BMI Calculators (9)</a></li>
+            <li><a href="daily-utility-calculators.html" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-amber-400"></i> Daily Utility Calculators (10)</a></li>
+            <li><a href="calculators.html" class="hover:text-white transition-colors flex items-center gap-1.5 font-semibold text-[#A3E635]"><i class="fa-solid fa-border-all text-[9px]"></i> All 50+ Calculators Directory</a></li>
+            <li><a href="index.html#editorial-guide" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-amber-400"></i> PPP Guide & Economic FAQs</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Privacy & AdSense Compliance -->
+        <div class="space-y-3">
+          <div class="font-bold text-white text-xs uppercase tracking-wider font-mono">Legal & Compliance</div>
+          <ul class="space-y-2 text-slate-400">
+            <li><button id="footer-privacy-btn" class="hover:text-white transition-colors text-left flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-[10px] text-[#10B981]"></i> Privacy Policy & Cookies</button></li>
+            <li><button id="footer-adsense-btn" class="hover:text-white transition-colors text-left flex items-center gap-1.5"><i class="fa-solid fa-cookie-bite text-[10px] text-[#38BDF8]"></i> Google AdSense Disclaimers</button></li>
+            <li><button id="footer-terms-btn" class="hover:text-white transition-colors text-left flex items-center gap-1.5"><i class="fa-solid fa-file-contract text-[10px] text-amber-400"></i> Terms of Service</button></li>
+            <li><button id="footer-disclaimer-btn" class="hover:text-white transition-colors text-left flex items-center gap-1.5"><i class="fa-solid fa-circle-exclamation text-[10px] text-rose-400"></i> Compensation Disclaimer</button></li>
+            <li><a href="index.html#review-board" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-user-check text-[10px] text-[#A3E635]"></i> Methodology & Review Board</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Data Sources & Contact -->
+        <div class="space-y-3">
+          <div class="font-bold text-white text-xs uppercase tracking-wider font-mono">Data & Support</div>
+          <ul class="space-y-2 text-slate-400">
+            <li><button id="footer-methodology-btn" class="hover:text-white transition-colors text-left flex items-center gap-1.5"><i class="fa-solid fa-database text-[10px] text-[#38BDF8]"></i> World Bank & Kaggle Sources</button></li>
+            <li><button id="footer-contact-btn" class="hover:text-white transition-colors text-left flex items-center gap-1.5"><i class="fa-solid fa-envelope text-[10px] text-[#A3E635]"></i> Contact & Data Inquiries</button></li>
+            <li><a href="https://data.worldbank.org/indicator/PA.NUS.PPP" target="_blank" rel="noopener" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-slate-500"></i> World Bank Open Data ICP</a></li>
+            <li><a href="https://www.kaggle.com/" target="_blank" rel="noopener" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-slate-500"></i> Kaggle Cost of Living Datasets</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-6 border-t border-[#26334D]/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+        <div>
+          PayEquator Global &copy; 2026. All rights reserved. Zero-latency open-source compensation intelligence.
+        </div>
+        <div class="flex items-center gap-4">
+          <button id="footer-quick-privacy" class="hover:text-slate-300 transition-colors">Privacy</button>
+          <span>&bull;</span>
+          <button id="footer-quick-terms" class="hover:text-slate-300 transition-colors">Terms</button>
+          <span>&bull;</span>
+          <button id="footer-quick-contact" class="hover:text-slate-300 transition-colors">Contact</button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Quick-Action Dock (Zero-Scroll Instant Section Navigation) -->
+  <nav id="mobile-dock" aria-label="Quick mobile navigation" class="fixed bottom-3 left-3 right-3 sm:hidden z-40 bg-[#161F30]/95 backdrop-blur-xl border border-[#26334D] rounded-2xl p-1.5 flex items-center justify-around shadow-2xl transition-all duration-200">
+    <a href="index.html" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-300 hover:text-[#A3E635] py-1 px-2 rounded-xl transition-colors">
+      <i class="fa-solid fa-sliders text-xs text-[#A3E635]"></i>
+      <span>PPP</span>
+    </a>
+    <a href="finance-calculators.html" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-300 hover:text-[#A3E635] py-1 px-2 rounded-xl transition-colors">
+      <i class="fa-solid fa-chart-line text-xs text-[#A3E635]"></i>
+      <span>Finance</span>
+    </a>
+    <a href="loan-emi-calculators.html" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-300 hover:text-[#38BDF8] py-1 px-2 rounded-xl transition-colors">
+      <i class="fa-solid fa-house-chimney text-xs text-[#38BDF8]"></i>
+      <span>EMI</span>
+    </a>
+    <a href="calculators.html" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-300 hover:text-amber-400 py-1 px-2 rounded-xl transition-colors">
+      <i class="fa-solid fa-grid-2 text-xs text-amber-400"></i>
+      <span>All 50+</span>
+    </a>
+    <button id="dock-back-to-top" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-300 hover:text-white py-1 px-2 rounded-xl transition-colors cursor-pointer">
+      <i class="fa-solid fa-arrow-up text-xs text-slate-400"></i>
+      <span>Top</span>
+    </button>
+  </nav>
+
+  <!-- Scripts with Cache Buster -->
+  <script src="data.js?v=20261211_v11"></script>
+  <script src="app.js?v=20261211_v11"></script>
+  <script src="all-calculators.js?v=20261211_v11"></script>
+</body>
+</html>

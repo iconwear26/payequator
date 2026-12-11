@@ -653,6 +653,32 @@ html.light-mode .calc-suite-tab.active {
   box-shadow: 0 2px 8px rgba(2, 132, 199, 0.15) !important;
 }
 
+/* Multi-Calculator Category Hub Pill Active States & Date Picker Color Scheme */
+html.light-mode .suite-pill-btn.border-\[\#38BDF8\] {
+  background-color: #E0F2FE !important;
+  border-color: #0284C7 !important;
+  color: #0F172A !important;
+}
+
+html.light-mode .suite-pill-btn:not(.border-\[\#38BDF8\]) {
+  background-color: #F8FAFC !important;
+  color: #334155 !important;
+  border-color: #CBD5E1 !important;
+}
+
+html.light-mode .suite-pill-btn:not(.border-\[\#38BDF8\]):hover {
+  background-color: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+
+html.dark input[type="date"] {
+  color-scheme: dark;
+}
+
+html.light-mode input[type="date"] {
+  color-scheme: light;
+}
+
 /* Preserve Standard Range Badge Light Mode Contrast Only */
 html.light-mode #sc-percentile-badge.bg-slate-800 {
   background-color: #F1F5F9 !important;

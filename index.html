@@ -111,7 +111,7 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 
   <!-- Custom Stylesheet with Cache Buster -->
-  <link rel="stylesheet" href="styles.css?v=20261211_v10">
+  <link rel="stylesheet" href="styles.css?v=20261211_v11">
 
   <!-- Critical Theme & High-Contrast Typography Styles (Zero-Cache Guarantee) -->
   <style id="theme-critical-styles">
@@ -409,8 +409,8 @@
         <a href="#tax-estimator" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap">
           <i class="fa-solid fa-receipt text-emerald-400 text-[10px]"></i> Tax
         </a>
-        <a href="#global-calculators-suite" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap">
-          <i class="fa-solid fa-toolbox text-amber-400 text-[10px]"></i> Calculators
+        <a href="calculators.html" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-border-all text-amber-400 text-[10px]"></i> All 50+ Tools
         </a>
         <a href="#community-feed" class="px-2 xl:px-2.5 py-1.5 rounded-lg text-[11px] xl:text-xs font-semibold text-slate-300 hover:text-white hover:bg-[#1D2A42] transition-all flex items-center gap-1.5 whitespace-nowrap">
           <i class="fa-solid fa-users text-purple-400 text-[10px]"></i> Salaries
@@ -475,6 +475,9 @@
       </a>
       <a href="fx-remittance-saver.html" class="mobile-nav-link block pl-7 pr-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:bg-[#1D2A42] flex items-center gap-2">
         <i class="fa-solid fa-money-bill-transfer text-emerald-400 text-[10px]"></i> FX & Remittance Fee Saver
+      </a>
+      <a href="calculators.html" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-bold text-[#A3E635] hover:bg-[#1D2A42] flex items-center gap-2">
+        <i class="fa-solid fa-border-all text-[#A3E635]"></i> All 50+ Calculators Hub (Finance, EMI, Tax, Health)
       </a>
       <a href="#community-feed" class="mobile-nav-link block px-3 py-2 rounded-lg text-xs font-semibold text-slate-200 hover:bg-[#1D2A42] flex items-center gap-2">
         <i class="fa-solid fa-users text-purple-400"></i> Live Community Salaries
@@ -1471,6 +1474,62 @@
             </div>
           </a>
 
+        </div>
+
+        <!-- 50+ Multi-Category Calculator Hubs Grid -->
+        <div class="pt-4 border-t border-[#26334D] space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">50+ Finance, EMI, Tax, Health &amp; Daily Calculators</h3>
+              <p class="text-xs text-slate-400">Fast dedicated hubs for SIP, PPF, NPS, Home EMI, CTC-to-In-Hand, Income Tax, GST, BMI, Calories, Age &amp; Utilities.</p>
+            </div>
+            <a href="calculators.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg btn-neon-primary text-xs font-bold shrink-0 self-start sm:self-auto">
+              <i class="fa-solid fa-border-all"></i>
+              <span>Browse All 50+ Calculators</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <a href="finance-calculators.html" class="p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-[#A3E635]/60 transition-all space-y-1.5 min-w-0">
+              <div class="flex items-center justify-between text-[10px] font-mono text-[#A3E635] font-bold">
+                <span>FINANCE</span><span>13 TOOLS</span>
+              </div>
+              <div class="text-xs font-bold text-white">Wealth &amp; Investment</div>
+              <p class="text-[11px] text-slate-400 line-clamp-2">SIP, Lumpsum, SWP, FD, RD, PPF, NPS, Retirement, CAGR, Inflation.</p>
+            </a>
+
+            <a href="loan-emi-calculators.html" class="p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-[#38BDF8]/60 transition-all space-y-1.5 min-w-0">
+              <div class="flex items-center justify-between text-[10px] font-mono text-[#38BDF8] font-bold">
+                <span>LOAN / EMI</span><span>6 TOOLS</span>
+              </div>
+              <div class="text-xs font-bold text-white">Loans &amp; Mortgages</div>
+              <p class="text-[11px] text-slate-400 line-clamp-2">Home EMI, Car EMI, Personal, Int'l PITI Mortgage, Prepayment, Eligibility.</p>
+            </a>
+
+            <a href="salary-tax-business-calculators.html" class="p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-emerald-400/60 transition-all space-y-1.5 min-w-0">
+              <div class="flex items-center justify-between text-[10px] font-mono text-emerald-400 font-bold">
+                <span>TAX &amp; BIZ</span><span>12 TOOLS</span>
+              </div>
+              <div class="text-xs font-bold text-white">Salary, Tax &amp; GST</div>
+              <p class="text-[11px] text-slate-400 line-clamp-2">CTC In-Hand, Old/New Tax, HRA, Gratuity, EPF, GST, VAT, Margin, FX.</p>
+            </a>
+
+            <a href="health-fitness-calculators.html" class="p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-rose-400/60 transition-all space-y-1.5 min-w-0">
+              <div class="flex items-center justify-between text-[10px] font-mono text-rose-400 font-bold">
+                <span>HEALTH</span><span>9 TOOLS</span>
+              </div>
+              <div class="text-xs font-bold text-white">Fitness &amp; Wellness</div>
+              <p class="text-[11px] text-slate-400 line-clamp-2">BMI, TDEE Calories, BMR, Macros, Body Fat %, Water, Pregnancy, Ovulation.</p>
+            </a>
+
+            <a href="daily-utility-calculators.html" class="p-3.5 rounded-xl bg-[#0B0F19]/85 border border-[#26334D] hover:border-amber-400/60 transition-all space-y-1.5 min-w-0">
+              <div class="flex items-center justify-between text-[10px] font-mono text-amber-400 font-bold">
+                <span>UTILITY</span><span>10 TOOLS</span>
+              </div>
+              <div class="text-xs font-bold text-white">Date, Math &amp; Bills</div>
+              <p class="text-[11px] text-slate-400 line-clamp-2">Exact Age, Date Diff, %, CGPA/GPA, Units, Fuel, Electricity, Timezone, Password.</p>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -2546,6 +2605,12 @@
             <li><a href="relocate-vs-remote.html" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-[#38BDF8]"></i> Relocate vs Remote Calculator</a></li>
             <li><a href="hourly-rate-calculator.html" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-[#A3E635]"></i> Freelance Hourly Rate Calculator</a></li>
             <li><a href="fx-remittance-saver.html" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-emerald-400"></i> FX &amp; Remittance Fee Saver</a></li>
+            <li><a href="finance-calculators.html" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-[#A3E635]"></i> Finance &amp; SIP Calculators (13)</a></li>
+            <li><a href="loan-emi-calculators.html" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-[#38BDF8]"></i> Loan &amp; EMI Calculators (6)</a></li>
+            <li><a href="salary-tax-business-calculators.html" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-emerald-400"></i> Salary, Tax &amp; GST Tools (12)</a></li>
+            <li><a href="health-fitness-calculators.html" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-rose-400"></i> Health &amp; BMI Calculators (9)</a></li>
+            <li><a href="daily-utility-calculators.html" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-amber-400"></i> Daily Utility Calculators (10)</a></li>
+            <li><a href="calculators.html" class="hover:text-white transition-colors flex items-center gap-1.5 font-semibold text-[#A3E635]"><i class="fa-solid fa-border-all text-[9px]"></i> All 50+ Calculators Directory</a></li>
             <li><a href="#editorial-guide" class="hover:text-white transition-colors flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-amber-400"></i> PPP Guide & Economic FAQs</a></li>
           </ul>
         </div>
@@ -2617,7 +2682,7 @@
   </nav>
 
   <!-- Scripts with Cache Buster -->
-  <script src="data.js?v=20261211_v10"></script>
-  <script src="app.js?v=20261211_v10"></script>
+  <script src="data.js?v=20261211_v11"></script>
+  <script src="app.js?v=20261211_v11"></script>
 </body>
 </html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PayEquator Global — Pre-AdSense Monetization &amp; Post-Build Setup Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 15mm 14mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    color: #0f172a; background: #fff; font-size: 9.4pt; line-height: 1.55;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .cover {
+    background: linear-gradient(135deg, #0B0F19 0%, #161F30 58%, #065f46 100%);
+    color: #fff; padding: 44px 36px; border-radius: 14px; min-height: 256mm;
+    display: flex; flex-direction: column; justify-content: space-between; page-break-after: always;
+  }
+  .tag {
+    display: inline-block; background: rgba(163,230,53,0.16); border: 1px solid rgba(163,230,53,0.45);
+    color: #A3E635; padding: 6px 14px; border-radius: 999px; font-size: 8.5pt; font-weight: 800;
+    letter-spacing: 0.7px; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .cover h1 { font-size: 24pt; font-weight: 800; line-height: 1.18; margin-bottom: 14px; }
+  .cover-sub { font-size: 11pt; color: #cbd5e1; max-width: 94%; line-height: 1.6; }
+  .cover-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 28px; }
+  .cbox { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; padding: 14px 16px; }
+  .cbox h4 { font-size: 8.5pt; color: #38BDF8; text-transform: uppercase; margin-bottom: 4px; }
+  .cbox p { font-size: 9.2pt; color: #f8fafc; font-weight: 600; }
+  .cfoot { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 14px; display: flex; justify-content: space-between; font-size: 9pt; color: #cbd5e1; }
+
+  .sec-h {
+    display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #059669;
+    padding-bottom: 6px; margin-top: 16px; margin-bottom: 12px; page-break-after: avoid;
+  }
+  .snum { background: #0B0F19; color: #A3E635; font-weight: 800; font-size: 8.8pt; padding: 4px 10px; border-radius: 6px; }
+  .sec-h h2 { font-size: 13.5pt; font-weight: 800; color: #0f172a; }
+  h3 { font-size: 10.6pt; font-weight: 700; color: #065f46; margin: 10px 0 6px; page-break-after: avoid; }
+  p { margin-bottom: 7px; color: #334155; }
+  ul, ol { margin-left: 18px; margin-bottom: 10px; }
+  li { margin-bottom: 4px; color: #334155; }
+
+  .c-green { border-left: 4px solid #059669; background: #ecfdf5; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 10px; page-break-inside: avoid; }
+  .c-blue { border-left: 4px solid #0284c7; background: #f0f9ff; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 10px; page-break-inside: avoid; }
+  .c-red { border-left: 4px solid #dc2626; background: #fef2f2; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 10px; page-break-inside: avoid; }
+
+  table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 8.7pt; page-break-inside: avoid; }
+  th { background: #0B0F19; color: #fff; text-align: left; padding: 8px 10px; font-weight: 700; }
+  td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; color: #334155; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  .code {
+    background: #0B0F19; color: #e2e8f0; padding: 11px 14px; border-radius: 8px;
+    font-family: Consolas, monospace; font-size: 8pt; line-height: 1.5; margin: 8px 0 12px;
+    white-space: pre-wrap; page-break-inside: avoid;
+  }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div>
+    <div class="tag">PDF #1 &bull; Post-Launch Setup &amp; Pre-AdSense Earnings</div>
+    <h1>Website Banne Ke Just Baad Kya Setup Karein &amp; AdSense Se Pehle Paise Kaise Kamayein?</h1>
+    <p class="cover-sub">
+      <code>PayEquator Global</code> website live karne ke baad Day-1 technical setup, bina AdSense wait kiye alternative ads aur high-ticket fintech affiliates se earning shuru karne ka exact step-by-step code &amp; process manual.
+    </p>
+    <div class="cover-grid">
+      <div class="cbox">
+        <h4>Phase 1: Immediate Launch</h4>
+        <p>Domain buy, Cloudflare Pages live deploy, SSL, Search Console &amp; GA4 setup (₹800 total cost).</p>
+      </div>
+      <div class="cbox">
+        <h4>Phase 2: Day-1 Earning Sources</h4>
+        <p>Adsterra Clean Native, Monetag, Media.net, Ezoic &amp; Wise/Payoneer Affiliate Banners.</p>
+      </div>
+      <div class="cbox">
+        <h4>Phase 3: Code Setup Guide</h4>
+        <p>Website ke <code>index.html</code> me exact Slot A &amp; Slot B me ad scripts kahan aur kaise lagayein.</p>
+      </div>
+      <div class="cbox">
+        <h4>Phase 4: Safe Transition</h4>
+        <p>AdSense apply karne se 7 din pehle kaunse ads hatane hain taaki approval 100% safe rahe.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cfoot">
+    <span><strong>Prepared For:</strong> Deepak Jain Sir</span>
+    <span><strong>Project:</strong> PayEquator Global (D:\new ads sallery web)</span>
+  </div>
+</div>
+
+<!-- SECTION 1: IMMEDIATE LAUNCH -->
+<div class="sec-h">
+  <span class="snum">STEP 01</span>
+  <h2>Website Banne Ke Just Baad Setup Checklist (Day 1 – Day 2)</h2>
+</div>
+
+<ol>
+  <li><strong>Custom Domain Buy Karein (₹800 – ₹1,100/year):</strong> Cloudflare Registrar ya Namecheap se clean domain lein (e.g. <code>payequator.com</code>, <code>salaryparity.in</code>, <code>globalpaycheck.com</code>).</li>
+  <li><strong>Free Global Hosting Par Live Karein (₹0):</strong> Aapke folder me <code>wrangler.toml</code> pehle se ready hai. <strong>dash.cloudflare.com &rarr; Workers &amp; Pages &rarr; Create &rarr; Upload Assets</strong> me jakar <code>D:\new ads sallery web</code> upload karein aur apna custom domain jodein (SSL apne aap ON ho jayega).</li>
+  <li><strong>Legal Files &amp; Crawling Add Karein:</strong> AdSense aur third-party ad networks dono ke liye root folder me standalone <code>privacy-policy.html</code>, <code>about.html</code>, <code>contact.html</code>, <code>terms.html</code>, <code>robots.txt</code> aur <code>sitemap.xml</code> add karein.</li>
+  <li><strong>Google Search Console + GA4 Connect Karein:</strong> <code>search.google.com/search-console</code> par domain verify karke <code>sitemap.xml</code> submit karein, aur <strong>Google Analytics 4 (GA4)</strong> tag <code>index.html</code> ke <code>&lt;head&gt;</code> me daalein.</li>
+</ol>
+
+<!-- SECTION 2: HOW TO EARN BEFORE ADSENSE -->
+<div class="sec-h">
+  <span class="snum">STEP 02</span>
+  <h2>AdSense Apply Karne Se Pehle Doosre Ads Se Paise Kaise Kamayein?</h2>
+</div>
+
+<p>AdSense approve hone me 2 se 4 hafte lag sakte hain. Tab tak site khaali rakhne ke bajaye aap <strong>2 Safe Pre-AdSense Revenue Streams</strong> Day 1 se chalu kar sakte hain:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Option / Network</th>
+      <th>Approval Time</th>
+      <th>Earning Potential</th>
+      <th>Website Par Setup Kaise Hoga?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>A. High-Ticket Fintech Affiliates</strong><br><em>(Wise, Payoneer, Deel, Impact.com)</em><br><strong>BEST &amp; SAFEST!</strong></td>
+      <td>1 – 3 Days</td>
+      <td><strong>₹1,500 – ₹8,000</strong> per verified signup!</td>
+      <td>Impact.com / PartnerStack par free account banayein &rarr; Wise/Payoneer link lein &rarr; <code>index.html</code> ke <strong>Sidebar (Slot B)</strong> me Dark Fintech card banner lagayein. *(Zero AdSense conflict!)*</td>
+    </tr>
+    <tr>
+      <td><strong>B. Adsterra / Monetag</strong><br><em>(Instant Display / Native Ads)</em></td>
+      <td><strong>10 Minutes (Instant)</strong></td>
+      <td>$0.50 – $3.50 CPM (Traffic wise)</td>
+      <td>Website domain add karein &rarr; Sirf <strong>&ldquo;Native Banner&rdquo;</strong> ya <strong>&ldquo;300x250 / 728x90 Banner&rdquo;</strong> script copy karein aur Ad Slots me paste karein.</td>
+    </tr>
+    <tr>
+      <td><strong>C. Ezoic (Access Now) / Media.net</strong></td>
+      <td>3 – 7 Days</td>
+      <td>$3 – $12+ RPM (Global Tech)</td>
+      <td>Cloudflare DNS se Ezoic connect karein ya Media.net ad unit script Slot A aur Slot B me paste karein.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="c-red">
+  <strong>CRITICAL WARNING (Adsterra / Monetag Users):</strong> Kabhi bhi <strong>Pop-under, Direct Link, Social Bar ya Auto-Redirect Ads</strong> ON na karein! Yeh ads users ko gussa dilate hain aur Google aapki site ko <em>Malicious / Unwanted Software</em> mark kar sakta hai—jisse baad me Google AdSense approve nahi hoga. <strong>Sirf Clean Native / Static Banner Units</strong> hi chalayein.
+</div>
+
+<!-- SECTION 3: EXACT CODE SETUP IN INDEX.HTML -->
+<div class="pb"></div>
+<div class="sec-h">
+  <span class="snum">STEP 03</span>
+  <h2>Website (<code>index.html</code>) Ke Andar Ads Setup Karne Ka Exact Code Process</h2>
+</div>
+
+<p>Aapke <code>D:\new ads sallery web\index.html</code> me pehle se hi AdSense aur ad banners ke liye clean layout aur placeholders design kiye gaye hain. Setup karne ka tarika:</p>
+
+<h3>Method 1: Website Me Banner / Affiliate Card Setup (Slot B — Desktop Sidebar, ~Line 683 ke baad)</h3>
+<p>Jab tak AdSense approve nahi hota, apni website ke Sidebar ya Results section ke neeche ek clean <strong>Sponsored Fintech Partner Banner Card</strong> lagayein (jo website ke Dark Fintech theme se 100% match kare):</p>
+
+<div class="code">&lt;!-- PRE-ADSENSE HIGH-TICKET PARTNER AD CARD (WISE / PAYONEER AFFILIATE) --&gt;
+&lt;div class="glass-panel p-5 border border-[#A3E635]/40 space-y-3"&gt;
+  &lt;div class="text-[10px] font-mono uppercase tracking-wider text-[#38BDF8]"&gt;Sponsored Partner&lt;/div&gt;
+  &lt;h4 class="text-base font-bold text-white"&gt;Getting Paid in USD/GBP/EUR?&lt;/h4&gt;
+  &lt;p class="text-xs text-slate-300"&gt;Save up to 3.5% on international wire fees &amp; get instant FIRC with a global multi-currency account.&lt;/p&gt;
+  &lt;a href="YOUR_WISE_OR_PAYONEER_AFFILIATE_LINK" target="_blank" rel="sponsored noopener"
+     class="block text-center py-2.5 px-4 rounded-lg bg-[#A3E635] text-slate-900 font-bold text-xs"&gt;
+     Open Free Global Account &rarr;
+  &lt;/a&gt;
+&lt;/div&gt;</div>
+
+<h3>Method 2: Adsterra / Media.net Native Banner Code Lagana</h3>
+<p>Network dashboard se <strong>300&times;250 Banner</strong> ya <strong>Native Banner</strong> JS code copy karein aur uski jagah <code>index.html</code> me daalein:</p>
+
+<div class="code">&lt;!-- EXAMPLE: CLEAN PRE-ADSENSE 300x250 CONTAINER (ZERO CLS) --&gt;
+&lt;div id="pre-adsense-slot-b" style="min-height:250px; min-width:300px; display:flex; justify-content:center; align-items:center;"&gt;
+  &lt;!-- Yahan par Apne Network (Adsterra / Media.net) ka &lt;script&gt; code paste karein --&gt;
+&lt;/div&gt;</div>
+
+<h3>Method 3: Payment Payout Setup (Paise Bank Me Kaise Aayenge?)</h3>
+<ul>
+  <li><strong>Impact.com / Wise / Payoneer Affiliates:</strong> Direct aapke Indian Bank Account (Wire/UPI/Payoneer payout) me har mahine $10–$50 minimum threshold par payment aata hai.</li>
+  <li><strong>Adsterra / Monetag:</strong> Minimum withdrawal <strong>$5 se $100</strong> hota hai (Bank Transfer, PayPal, ya WebMoney/USDT se payout milta hai).</li>
+  <li><strong>Media.net / Ezoic:</strong> Minimum <strong>$20–$100</strong> par Direct Bank Transfer (Wire/Payoneer).</li>
+</ul>
+
+<!-- SECTION 4: ADSENSE TRANSITION RULE -->
+<div class="sec-h">
+  <span class="snum">STEP 04</span>
+  <h2>AdSense Apply Karne Se Pehle Safe Transition Rule (Must Follow!)</h2>
+</div>
+
+<div class="c-blue">
+  <strong>Rule for 100% Smooth Google AdSense Approval:</strong><br>
+  1. Pehle 15–20 din site par 12+ SEO guides + standalone Privacy/About/Contact/Terms pages publish karke organic traffic (LinkedIn, Reddit, Instagram Reels se 100+ visits/day) laayein.<br>
+  2. Jab Google AdSense ke liye apply karna ho, usse <strong>5–7 din pehle</strong> Adsterra ya Monetag ki scripts temporary hata dein (sirf clean Affiliate link cards rakhein) taaki Google reviewer ko bilkul crisp, clean, ad-clutter-free utility tool dikhe.<br>
+  3. Root par <code>ads.txt</code> aur <code>&lt;head&gt;</code> me <code>ca-pub-XXXX</code> daalkar <strong>Request Review</strong> dabaein.<br>
+  4. Ek baar AdSense approve ho jaaye, toh aap <strong>AdSense + High-Ticket Affiliates</strong> ko ek saath chalakar double income kar sakte hain!
+</div>
+
+</body>
+</html>
