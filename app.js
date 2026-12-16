@@ -1,5 +1,5 @@
 /**
- * PayEquator Global - Interactive Application Engine
+ * CalcEquator Global - Interactive Application Engine
  * Zero-latency browser calculations, visual meters, charts, and social card export
  * Expanded to 25 Major Tech / Remote-Hiring Hubs with Instant Responsive Search Filter
  */
@@ -829,8 +829,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (pollShareBtn) {
     pollShareBtn.addEventListener('click', () => {
       const currentUrl = encodeURIComponent(window.location.origin + window.location.pathname);
-      const text = encodeURIComponent("Was your last international remote salary offer fair? Vote in the live global developer benchmark on PayEquator Global:");
-      const tweetUrl = `https://twitter.com/intent/tweet?text=${text}&url=${currentUrl}&hashtags=RemoteWork,TechSalary,PayEquator`;
+      const text = encodeURIComponent("Was your last international remote salary offer fair? Vote in the live global developer benchmark on CalcEquator Global:");
+      const tweetUrl = `https://twitter.com/intent/tweet?text=${text}&url=${currentUrl}&hashtags=RemoteWork,TechSalary,CalcEquator`;
       window.open(tweetUrl, '_blank', 'width=600,height=450');
     });
   }
@@ -1236,7 +1236,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.textAlign = 'left';
     ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 24px "Inter", -apple-system, sans-serif';
-    ctx.fillText('PayEquator Global', 122, 58);
+    ctx.fillText('CalcEquator Global', 122, 58);
 
     // Subtitle
     ctx.fillStyle = '#94A3B8';
@@ -1402,7 +1402,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.textAlign = 'left';
     ctx.fillStyle = '#64748B';
     ctx.font = '12px "JetBrains Mono", monospace';
-    ctx.fillText('🔒 Calculated via PayEquator.com • Zero-Latency Parity Architecture', 60, 574);
+    ctx.fillText('🔒 Calculated via CalcEquator.com • Zero-Latency Parity Architecture', 60, 574);
 
     // Right Watermark
     ctx.textAlign = 'right';
@@ -1413,7 +1413,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Trigger Direct PNG Download
     const dataUrl = canvas.toDataURL('image/png', 1.0);
     const link = document.createElement('a');
-    link.download = `PayEquator-Scorecard-1200x630-${selectedRole.replace(/\s+/g, '-')}-${Date.now()}.png`;
+    link.download = `CalcEquator-Scorecard-1200x630-${selectedRole.replace(/\s+/g, '-')}-${Date.now()}.png`;
     link.href = dataUrl;
     link.click();
 
@@ -1451,7 +1451,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (shareLinkedinBtn) {
     shareLinkedinBtn.addEventListener('click', () => {
       const currentUrl = encodeURIComponent(window.location.href);
-      const title = encodeURIComponent(`I just evaluated my global remote salary on PayEquator Global! Discover your true Purchasing Power Parity:`);
+      const title = encodeURIComponent(`I just evaluated my global remote salary on CalcEquator Global! Discover your true Purchasing Power Parity:`);
       const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${currentUrl}&summary=${title}`;
       window.open(shareUrl, '_blank', 'width=600,height=500');
     });
@@ -1464,7 +1464,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const role = roleSelect.value;
       const text = encodeURIComponent(`Calculated my remote ${role} salary parity with World Bank PPP data: equivalent to ${pppVal} in US purchasing power! 🚀 Check your true value:`);
       const url = encodeURIComponent(window.location.href);
-      const tweetUrl = `https://twitter.com/intent/tweet?text=${text}&url=${url}&hashtags=RemoteWork,TechSalary,PayEquator,PPP`;
+      const tweetUrl = `https://twitter.com/intent/tweet?text=${text}&url=${url}&hashtags=RemoteWork,TechSalary,CalcEquator,PPP`;
       window.open(tweetUrl, '_blank', 'width=600,height=450');
     });
   }
@@ -1701,7 +1701,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const themeToggleIcon = document.getElementById('theme-toggle-icon');
 
   function getPreferredTheme() {
-    const saved = localStorage.getItem('payequator_theme') || localStorage.getItem('equalpay_theme');
+    const saved = localStorage.getItem('calcequator_theme') || localStorage.getItem('payequator_theme') || localStorage.getItem('equalpay_theme');
     if (saved === 'light' || saved === 'dark') return saved;
     if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
       return 'light';
@@ -1745,7 +1745,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Listen to OS system color scheme changes (when no manual override is saved)
   if (window.matchMedia) {
     window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
-      const hasManualChoice = localStorage.getItem('payequator_theme') || localStorage.getItem('equalpay_theme');
+      const hasManualChoice = localStorage.getItem('calcequator_theme') || localStorage.getItem('payequator_theme') || localStorage.getItem('equalpay_theme');
       if (!hasManualChoice) {
         applyTheme(e.matches ? 'light' : 'dark');
       }
@@ -1756,7 +1756,7 @@ document.addEventListener('DOMContentLoaded', () => {
     themeToggleBtn.addEventListener('click', () => {
       const isLight = document.documentElement.classList.contains('light-mode');
       const nextTheme = isLight ? 'dark' : 'light';
-      localStorage.setItem('payequator_theme', nextTheme);
+      localStorage.setItem('calcequator_theme', nextTheme);
       localStorage.setItem('equalpay_theme', nextTheme);
       applyTheme(nextTheme);
       showToast(`Switched to ${nextTheme === 'light' ? 'Light Mode' : 'Dark Fintech'} theme`);
@@ -1883,7 +1883,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function getStoredSubmissions() {
     try {
-      const stored = localStorage.getItem('payequator_community_salaries') || localStorage.getItem('equalpay_community_salaries');
+      const stored = localStorage.getItem('calcequator_community_salaries') || localStorage.getItem('payequator_community_salaries') || localStorage.getItem('equalpay_community_salaries');
       return stored ? JSON.parse(stored) : [];
     } catch {
       return [];
@@ -2048,7 +2048,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const existing = getStoredSubmissions();
       existing.unshift(newSubmission);
-      localStorage.setItem('payequator_community_salaries', JSON.stringify(existing));
+      localStorage.setItem('calcequator_community_salaries', JSON.stringify(existing));
 
       if (window.confetti) {
         window.confetti({

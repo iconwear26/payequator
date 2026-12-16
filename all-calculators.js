@@ -1,5 +1,5 @@
 /**
- * PayEquator Global — All 50+ Interactive Calculators Engine
+ * CalcEquator Global — All 50+ Interactive Calculators Engine
  * Covers: Finance & Investment (13), Loan & EMI (6), Salary/Tax/Business (12),
  * Health & Fitness (9), Date/Time/Math/Utility (10).
  * Zero-latency client-side engine, mobile-first, Light/Dark mode native.
@@ -1684,7 +1684,7 @@
       if (actionBar) {
         actionBar.classList.remove('hidden');
         const summaryLines = [
-          `${activeCalc.name} — PayEquator`,
+          `${activeCalc.name} — CalcEquator`,
           `${res.primary.label}: ${res.primary.val} (${res.primary.sub})`,
           `${res.secondary.label}: ${res.secondary.val}`,
           `${res.tertiary.label}: ${res.tertiary.val}`
@@ -1712,11 +1712,11 @@
 
     function trackRecentTool(calcId) {
       try {
-        const raw = localStorage.getItem('payequator_recent_tools');
+        const raw = (localStorage.getItem('calcequator_recent_tools') || localStorage.getItem('payequator_recent_tools'));
         let arr = raw ? JSON.parse(raw) : [];
         if (!Array.isArray(arr)) arr = [];
         arr = [calcId, ...arr.filter(id => id !== calcId)].slice(0, 4);
-        localStorage.setItem('payequator_recent_tools', JSON.stringify(arr));
+        localStorage.setItem('calcequator_recent_tools', JSON.stringify(arr));
       } catch {}
     }
 
@@ -1724,7 +1724,7 @@
       const recentWrap = document.getElementById('suite-recent-bar');
       if (!recentWrap) return;
       try {
-        const raw = localStorage.getItem('payequator_recent_tools');
+        const raw = (localStorage.getItem('calcequator_recent_tools') || localStorage.getItem('payequator_recent_tools'));
         const ids = raw ? JSON.parse(raw) : [];
         const matches = ids.map(id => availableCalcs.find(c => c.id === id)).filter(Boolean);
         if (matches.length <= 1) {

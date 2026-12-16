@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://payequator.com/sitemap.xml
+Sitemap: https://calcequator.com/sitemap.xml
