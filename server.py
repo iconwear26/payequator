@@ -939,6 +939,15 @@ app.add_middleware(
 )
 
 
+@app.middleware("http")
+async def add_private_network_access_header(request: Request, call_next):
+    """Allow HTTPS frontends (e.g. GitHub Pages / Cloudflare) to talk to local 127.0.0.1:8000 in Chrome."""
+    response = await call_next(request)
+    if request.headers.get("access-control-request-private-network") == "true" or request.url.path.startswith("/api/"):
+        response.headers["Access-Control-Allow-Private-Network"] = "true"
+    return response
+
+
 @app.on_event("startup")
 async def on_startup() -> None:
     cleanup_stale_temp_dirs()

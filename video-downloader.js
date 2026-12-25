@@ -92,7 +92,7 @@
     const root = document.getElementById('video-downloader-app');
     if (!root) return;
 
-    const API_BASE = resolveApiBase();
+    let API_BASE = resolveApiBase();
     const apiUrl = (path) => `${API_BASE}${path}`;
 
     const form = document.getElementById('vd-form');
@@ -168,6 +168,27 @@
       liveDetectBadge.innerHTML = `<i class="${escapeHtml(hint.icon)}"></i><span>Detected: ${escapeHtml(hint.name)}</span>`;
     }
 
+    async function probeLocalFallbackBackend() {
+      if (API_BASE) return false;
+      const host = window.location.hostname;
+      if (host === '127.0.0.1' || host === 'localhost' || host === '[::1]') return false;
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 2500);
+      try {
+        const res = await fetch('http://127.0.0.1:8000/api/health', { method: 'GET', signal: ctrl.signal });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          API_BASE = 'http://127.0.0.1:8000';
+          return data;
+        }
+      } catch (_) {
+        // Local engine not reachable from browser
+      } finally {
+        clearTimeout(t);
+      }
+      return false;
+    }
+
     async function checkBackendHealth() {
       if (!statusPill) return;
       try {
@@ -176,15 +197,35 @@
         if (res.ok && data.ok) {
           const ffNote = data.ffmpeg_available ? 'yt-dlp + FFmpeg Active' : 'yt-dlp Active (No FFmpeg)';
           statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#A3E635] animate-pulse"></span><span>${ffNote}</span>`;
-        } else {
-          throw new Error('Unhealthy');
+          return;
         }
-      } catch (_) {
-        const isStaticHost = window.location.hostname.endsWith('github.io') || window.location.hostname.endsWith('workers.dev');
-        statusPill.innerHTML = isStaticHost
-          ? `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Static Host • Open <a href="http://127.0.0.1:8000/video-downloader.html" class="underline text-[#38BDF8] ml-1">127.0.0.1:8000</a></span>`
-          : `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Backend Offline (Run: python server.py)</span>`;
+      } catch (_) { /* check local fallback below */ }
+
+      const localData = await probeLocalFallbackBackend();
+      if (localData) {
+        const ffNote = localData.ffmpeg_available ? 'yt-dlp + FFmpeg Active (Local Engine)' : 'yt-dlp Active (Local Engine)';
+        statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#A3E635] animate-pulse"></span><span>${ffNote}</span>`;
+        return;
       }
+
+      const isStaticHost = window.location.hostname.endsWith('github.io') || window.location.hostname.endsWith('workers.dev');
+      statusPill.innerHTML = isStaticHost
+        ? `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Static Host • Open <a href="http://127.0.0.1:8000/video-downloader.html" class="underline text-[#38BDF8] ml-1">127.0.0.1:8000</a></span>`
+        : `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Backend Offline (Run: python server.py)</span>`;
+    }
+
+    function parseFilenameFromDisposition(headerVal, fallbackExt) {
+      if (headerVal) {
+        const utfMatch = headerVal.match(/filename\*=UTF-8''([^;]+)/i);
+        if (utfMatch && utfMatch[1]) {
+          try {
+            return decodeURIComponent(utfMatch[1]);
+          } catch (_) { /* fall through */ }
+        }
+        const basicMatch = headerVal.match(/filename="([^"]+)"/i);
+        if (basicMatch && basicMatch[1]) return basicMatch[1];
+      }
+      return `CalcEquator_Video.${fallbackExt || 'mp4'}`;
     }
 
     function buildDownloadHref(opt) {
@@ -200,7 +241,7 @@
       return apiUrl(`/api/download?${params.toString()}`);
     }
 
-    function startDownload(opt) {
+    async function startDownload(opt) {
       if (!currentMetadata || !opt) return;
       if (opt.available === false) {
         showError('FFmpeg is not available on the server, which is required for MP3 audio conversion.');
@@ -212,11 +253,40 @@
         downloadStatusText.textContent = `Preparing ${opt.label}... Merging stream & sending file to your browser.`;
         directFallbackLink.href = href;
         downloadStatus.classList.remove('hidden');
-        statusHideTimer = setTimeout(() => {
-          downloadStatus.classList.add('hidden');
-        }, 12000);
       }
       triggerToast(`Starting download: ${opt.label}`);
+
+      // Cross-origin backend (e.g., GitHub Pages -> 127.0.0.1:8000 or Render): fetch stream as Blob cleanly
+      if (API_BASE) {
+        try {
+          const res = await fetch(href, { method: 'GET' });
+          if (!res.ok) {
+            let errJson = {};
+            try { errJson = await res.json(); } catch (_) {}
+            throw new Error(errJson.error || errJson.detail || `Download failed (${res.status}).`);
+          }
+          const blob = await res.blob();
+          const filename = parseFilenameFromDisposition(res.headers.get('Content-Disposition'), opt.ext);
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+          if (downloadStatus) downloadStatus.classList.add('hidden');
+          triggerToast(`Downloaded: ${filename}`);
+        } catch (err) {
+          if (downloadStatus) downloadStatus.classList.add('hidden');
+          showError(err.message || 'Unable to download media stream.');
+        }
+        return;
+      }
+
+      statusHideTimer = setTimeout(() => {
+        if (downloadStatus) downloadStatus.classList.add('hidden');
+      }, 12000);
 
       if (hiddenIframe) {
         hiddenIframe.src = href;
@@ -365,7 +435,7 @@
       if (resultCard) resultCard.classList.add('hidden');
 
       try {
-        const response = await fetch(apiUrl('/api/fetch-info'), {
+        let response = await fetch(apiUrl('/api/fetch-info'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url: rawUrl }),
@@ -379,10 +449,23 @@
           data = {};
         }
 
+        if ((response.status === 405 || response.status === 404) && !data.error && !API_BASE) {
+          const localReady = await probeLocalFallbackBackend();
+          if (localReady) {
+            response = await fetch(apiUrl('/api/fetch-info'), {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ url: rawUrl }),
+              signal: activeAbortController.signal
+            });
+            try { data = await response.json(); } catch (_) { data = {}; }
+          }
+        }
+
         if (!response.ok || !data.ok) {
           if ((response.status === 405 || response.status === 404) && !data.error && !API_BASE) {
             throw new Error(
-              'This static host (GitHub Pages / Cloudflare) cannot run Python yt-dlp. Open http://127.0.0.1:8000/video-downloader.html in Chrome while server.py is running, or deploy server.py to Render and pass ?api=https://your-api-url.'
+              'Static host (GitHub Pages / Cloudflare) cannot run Python yt-dlp directly. Start server.py on your PC (or open http://127.0.0.1:8000/video-downloader.html) or deploy server.py to Render and pass ?api=https://your-render-url.'
             );
           }
           throw new Error(data.error || data.detail || `Server error (${response.status}).`);
