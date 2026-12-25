@@ -2574,6 +2574,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!finderInput || !finderResults) return;
 
     const QUICK_CATALOG = [
+      { n: 'Universal Video Downloader (20+ Platforms)', c: 'Media/Video', u: 'video-downloader.html', k: 'video downloader youtube instagram reel tiktok facebook twitter x reddit pinterest linkedin tumblr snapchat threads sharechat moj josh twitch kick mp3 mp4 hd', i: 'fa-cloud-arrow-down', col: 'text-[#38BDF8]' },
       { n: 'PPP Salary Equalizer', c: 'Core PPP', u: '#equalizer', k: 'ppp remote salary equalizer parity world bank', i: 'fa-scale-balanced', col: 'text-[#A3E635]' },
       { n: 'Relocate vs Remote Savings', c: 'Arbitrage', u: 'relocate-vs-remote.html', k: 'relocate abroad remote india visa savings', i: 'fa-plane-departure', col: 'text-[#38BDF8]' },
       { n: 'FX & Remittance Fee Saver', c: 'Forex', u: 'fx-remittance-saver.html', k: 'fx remittance swift bank wire paypal wise', i: 'fa-money-bill-transfer', col: 'text-emerald-400' },

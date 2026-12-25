@@ -8,6 +8,10 @@ dist/
 .cache/
 *.zip
 
+# Python
+__pycache__/
+*.py[cod]
+
 # OS Metadata
 .DS_Store
 Thumbs.db
