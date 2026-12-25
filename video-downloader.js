@@ -180,7 +180,10 @@
           throw new Error('Unhealthy');
         }
       } catch (_) {
-        statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Backend Offline (Run: python server.py)</span>`;
+        const isStaticHost = window.location.hostname.endsWith('github.io') || window.location.hostname.endsWith('workers.dev');
+        statusPill.innerHTML = isStaticHost
+          ? `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Static Host • Open <a href="http://127.0.0.1:8000/video-downloader.html" class="underline text-[#38BDF8] ml-1">127.0.0.1:8000</a></span>`
+          : `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Backend Offline (Run: python server.py)</span>`;
       }
     }
 
@@ -377,6 +380,11 @@
         }
 
         if (!response.ok || !data.ok) {
+          if ((response.status === 405 || response.status === 404) && !data.error && !API_BASE) {
+            throw new Error(
+              'This static host (GitHub Pages / Cloudflare) cannot run Python yt-dlp. Open http://127.0.0.1:8000/video-downloader.html in Chrome while server.py is running, or deploy server.py to Render and pass ?api=https://your-api-url.'
+            );
+          }
           throw new Error(data.error || data.detail || `Server error (${response.status}).`);
         }
 
