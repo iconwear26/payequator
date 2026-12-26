@@ -5,6 +5,7 @@ __pycache__
 *.py
 requirements.txt
 render.yaml
+*.bat
 PayEquator_20Day_Posts
 PayEquator_AdSense_1Lakh_Blueprint.pdf
 PayEquator_PreAdSense_Monetization_Setup.pdf

@@ -23,6 +23,7 @@ import threading
 import time
 import urllib.parse
 from collections import deque
+from contextlib import asynccontextmanager
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Callable, Deque, Dict, List, Optional, Tuple
@@ -920,10 +921,17 @@ class FetchInfoRequest(BaseModel):
     url: str = Field(..., min_length=4, max_length=MAX_URL_LENGTH, description="Public video URL")
 
 
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    cleanup_stale_temp_dirs()
+    yield
+
+
 app = FastAPI(
     title="CalcEquator Universal Video Downloader API",
     version="1.0.0",
     description="yt-dlp + FFmpeg powered metadata & streaming downloader supporting 20+ platforms.",
+    lifespan=lifespan,
 )
 
 raw_origins = os.environ.get("CALCEQUATOR_CORS_ORIGINS", "*").strip()
@@ -946,11 +954,6 @@ async def add_private_network_access_header(request: Request, call_next):
     if request.headers.get("access-control-request-private-network") == "true" or request.url.path.startswith("/api/"):
         response.headers["Access-Control-Allow-Private-Network"] = "true"
     return response
-
-
-@app.on_event("startup")
-async def on_startup() -> None:
-    cleanup_stale_temp_dirs()
 
 
 @app.exception_handler(HTTPException)
